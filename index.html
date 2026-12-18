@@ -1,0 +1,3698 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0c0e12" />
+<title>Guia de APH de Combate Militar — Diretrizes 01 de Maio de 2026</title>
+<style>
+:root {
+  --bg-main: #0c0e12;
+  --bg-panel: #13161c;
+  --bg-card: #191d24;
+  --bg-card-hover: #222730;
+  --bg-input: #0e1015;
+  --border: #2b313c;
+  --border-strong: #3e4756;
+  --accent: #d4b46a;
+  --accent-strong: #9e8243;
+  --accent-soft: rgba(212, 180, 106, 0.12);
+  --gold: #e3ca8b;
+  --gold-soft: rgba(227, 202, 139, 0.11);
+  --danger: #e05a5a;
+  --danger-soft: rgba(224, 90, 90, 0.15);
+  --success: #38b778;
+  --success-soft: rgba(56, 183, 120, 0.14);
+  --warn: #d89b3c;
+  --warn-soft: rgba(216, 155, 60, 0.14);
+  --text: #eceff4;
+  --text-muted: #a6b0bf;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(212, 180, 106, 0.015) 0px,
+      rgba(212, 180, 106, 0.015) 12px,
+      transparent 12px,
+      transparent 24px
+    ),
+    radial-gradient(circle at top, #1b202a 0%, var(--bg-main) 64%);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding-bottom: 96px;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 16px 48px;
+  position: relative;
+  z-index: 1;
+}
+
+button,
+select,
+input,
+textarea,
+.nav-btn,
+.pill-btn,
+.mode-switch-btn,
+.choice-btn,
+.selector-item-btn,
+.reg-trigger-card,
+.modal-opt-btn,
+.chip-btn,
+.btn-now {
+  cursor: pointer;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 5;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="time"],
+input[type="date"],
+textarea {
+  cursor: text;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Cabeçalho Principal / Folha de Rosto */
+header.app-header {
+  background: linear-gradient(135deg, #171b22 0%, #101318 100%);
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+header.app-header h1 {
+  font-size: clamp(1.36rem, 2.8vw, 2.05rem);
+  font-weight: 850;
+  letter-spacing: -0.015em;
+  color: var(--gold);
+}
+
+.author-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(212, 180, 106, 0.1);
+  border: 1px solid rgba(212, 180, 106, 0.35);
+  color: var(--gold);
+  font-size: 0.88rem;
+  font-weight: 750;
+  padding: 5px 12px;
+  border-radius: 8px;
+  margin: 6px 0 10px;
+}
+
+.version-pill {
+  display: inline-block;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.header-sub {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+/* Barra Offline & Persistência Local */
+.offline-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(56, 183, 120, 0.08);
+  border: 1px solid rgba(56, 183, 120, 0.35);
+  border-radius: 10px;
+  padding: 9px 14px;
+  margin-top: 12px;
+  font-size: 0.82rem;
+}
+
+.offline-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #8ee8bc;
+  font-weight: 750;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success);
+}
+
+/* Barra Global de Alternância de Modo */
+.mode-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #101318;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 12px;
+}
+
+.mode-switcher-label {
+  font-size: 0.82rem;
+  font-weight: 750;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mode-switch-group {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  background: #0a0c10;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 4px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.mode-switch-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  transition: all 0.16s ease;
+  text-align: center;
+  user-select: none;
+}
+
+.mode-switch-btn:hover {
+  color: var(--gold);
+  background: rgba(212, 180, 106, 0.08);
+}
+
+.mode-switch-btn.active[data-mode="educacional"] {
+  background: linear-gradient(180deg, #27303f 0%, #1c2330 100%);
+  color: var(--gold);
+  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.mode-switch-btn.active[data-mode="operacional"] {
+  background: linear-gradient(180deg, #2d261a 0%, #211c14 100%);
+  color: #f4d992;
+  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.mode-view {
+  display: none;
+}
+
+.mode-view.active-mode {
+  display: block;
+}
+
+/* Navegação Principal em Grid (5 Abas Delimitadas) */
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+@media (min-width: 640px) {
+  .nav-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .nav-grid { grid-template-columns: repeat(5, 1fr); }
+}
+
+.nav-btn {
+  background: linear-gradient(180deg, #1c2028 0%, #15181f 100%);
+  border: 1px solid #323a48;
+  color: #e6ebf2;
+  border-radius: 12px;
+  padding: 14px 12px;
+  font-size: 0.85rem;
+  font-weight: 750;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 82px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  user-select: none;
+  gap: 4px;
+}
+
+.nav-btn .nav-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.nav-btn:hover {
+  background: linear-gradient(180deg, #242934 0%, #1b1f28 100%);
+  border-color: var(--accent-strong);
+  color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+}
+
+.nav-btn.active {
+  background: linear-gradient(180deg, #29303d 0%, #1e232d 100%);
+  color: var(--gold);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-soft), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.foreground-focus {
+  z-index: 45 !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(212, 180, 106, 0.28), 0 16px 36px rgba(0, 0, 0, 0.65) !important;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+/* Painéis e Módulos */
+.tab-section { display: none; }
+.tab-section.active-tab { display: block; }
+
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.module-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.module-title {
+  font-size: clamp(1.26rem, 2.4vw, 1.62rem);
+  font-weight: 850;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.module-lead {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.aph-quick-box {
+  background: linear-gradient(90deg, rgba(212, 180, 106, 0.08), rgba(25, 29, 36, 0.95));
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+}
+
+.aph-quick-box strong { color: var(--gold); }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.card:last-child { margin-bottom: 0; }
+
+.card h3 {
+  font-size: 1.08rem;
+  font-weight: 750;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--text);
+  font-size: 0.94rem;
+  margin-bottom: 8px;
+}
+
+.card p:last-child { margin-bottom: 0; }
+
+ul.clean-list {
+  padding-left: 18px;
+  color: var(--text);
+}
+
+ul.clean-list li {
+  margin-bottom: 7px;
+  font-size: 0.93rem;
+}
+
+.rule-banner {
+  background: linear-gradient(90deg, rgba(224, 90, 90, 0.14), rgba(25, 29, 36, 0.95));
+  border: 1px solid rgba(224, 90, 90, 0.42);
+  border-left: 5px solid var(--danger);
+  border-radius: 12px;
+  padding: 15px 18px;
+  margin-bottom: 16px;
+}
+
+.rule-banner h3 {
+  color: #f3a6a6;
+  font-size: 1rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.warn-banner {
+  background: linear-gradient(90deg, rgba(216, 155, 60, 0.14), rgba(25, 29, 36, 0.95));
+  border: 1px solid rgba(216, 155, 60, 0.42);
+  border-left: 5px solid var(--warn);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.warn-banner h4 {
+  color: #f4cb84;
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+/* Grids */
+.grid-1 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+@media (min-width: 640px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 780px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Badges e Filtros */
+.cat-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.cat-danger { background: rgba(224, 90, 90, 0.15); color: #f3a6a6; border: 1px solid rgba(224, 90, 90, 0.35); }
+.cat-info { background: rgba(110, 168, 229, 0.15); color: #a7ccf2; border: 1px solid rgba(110, 168, 229, 0.35); }
+.cat-success { background: rgba(56, 183, 120, 0.15); color: #8ce0b5; border: 1px solid rgba(56, 183, 120, 0.35); }
+.cat-gold { background: rgba(212, 180, 106, 0.15); color: var(--gold); border: 1px solid rgba(212, 180, 106, 0.35); }
+.cat-new2026 { background: rgba(216, 155, 60, 0.22); color: #ffd98e; border: 1px solid rgba(216, 155, 60, 0.55); }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pill-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--accent-strong);
+  background: var(--bg-card-hover);
+  color: var(--gold);
+}
+
+.pill-btn.active {
+  background: #272e3b;
+  color: var(--gold);
+  border-color: var(--accent);
+}
+
+/* Caixas Simuladores e Operacionais */
+.sim-box {
+  background: #101318;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.sim-box:last-child { margin-bottom: 0; }
+
+.sim-box > h3 {
+  color: var(--gold);
+  font-size: 1.06rem;
+  margin-bottom: 10px;
+}
+
+.selector-panel {
+  background: #141820;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.selector-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selector-item-btn {
+  background: #1b2029;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  transition: all 0.14s ease;
+}
+
+.selector-item-btn:hover {
+  border-color: var(--accent);
+  color: var(--gold);
+  background: #232935;
+}
+
+.selector-item-btn.selected {
+  background: rgba(212, 180, 106, 0.16);
+  border-color: var(--accent);
+  color: var(--gold);
+  box-shadow: 0 0 0 1px rgba(212, 180, 106, 0.25);
+}
+
+.single-info-card {
+  background: #171b22;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-strong);
+  border-radius: var(--radius-sm);
+  padding: 14px 15px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.single-info-card:hover {
+  border-color: var(--accent);
+  background: #1c212a;
+}
+
+.single-info-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  background: rgba(212, 180, 106, 0.11);
+  border: 1px solid rgba(212, 180, 106, 0.28);
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-bottom: 6px;
+}
+
+.single-info-text {
+  font-size: 0.92rem;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.line-box-card {
+  background: #171b22;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent-strong);
+  border-radius: var(--radius-sm);
+  padding: 14px 15px;
+}
+
+.line-box-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  background: rgba(212, 180, 106, 0.11);
+  border: 1px solid rgba(212, 180, 106, 0.28);
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-bottom: 6px;
+}
+
+/* Métricas Destaque */
+.metric-highlight-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (min-width: 720px) {
+  .metric-highlight-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.metric-tile {
+  background: #171b22;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.metric-tile-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.metric-tile-value {
+  font-size: 1.22rem;
+  font-weight: 850;
+  color: var(--gold);
+}
+
+.metric-tile-sub {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+/* Status e Alertas */
+.sim-status {
+  font-weight: 700;
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 0.91rem;
+  margin-top: 10px;
+}
+
+.status-blocked { background: rgba(56, 183, 120, 0.13); color: #8ce0b5; border: 1px solid rgba(56, 183, 120, 0.35); }
+.status-attenuated { background: rgba(212, 180, 106, 0.13); color: var(--gold); border: 1px solid rgba(212, 180, 106, 0.35); }
+.status-penetrating { background: rgba(224, 90, 90, 0.14); color: #f3a6a6; border: 1px solid rgba(224, 90, 90, 0.38); }
+
+/* Inputs, Botões e Escolhas */
+input[type="text"],
+input[type="number"],
+input[type="time"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.93rem;
+  font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.form-group { margin-bottom: 12px; }
+.form-group:last-child { margin-bottom: 0; }
+
+.choice-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #13171e;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.choice-btn:last-child { margin-bottom: 0; }
+.choice-btn:hover {
+  border-color: var(--accent);
+  background: #1b202a;
+}
+
+.choice-btn.selected {
+  border-color: var(--accent);
+  background: rgba(212, 180, 106, 0.14);
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.action-btn {
+  background: #242b38;
+  color: var(--gold);
+  border: 1px solid var(--accent-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 0.89rem;
+  font-weight: 750;
+  transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.action-btn:hover {
+  background: #2d3647;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.action-btn.secondary {
+  background: #171b22;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.action-btn.secondary:hover {
+  color: var(--gold);
+  border-color: var(--accent-strong);
+}
+
+.action-btn.gold {
+  background: var(--accent);
+  color: #0c0e12;
+  border: 1px solid var(--gold);
+  font-weight: 850;
+}
+
+.action-btn.gold:hover {
+  background: var(--gold);
+}
+
+.action-btn.danger {
+  background: rgba(224, 90, 90, 0.18);
+  color: #ffb4b4;
+  border: 1px solid var(--danger);
+}
+
+.action-btn.sm {
+  padding: 6px 11px;
+  font-size: 0.8rem;
+}
+
+/* Chips de Seleção Rápida (DD Form 1380 e Checklists) */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip-btn {
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.chip-btn:hover {
+  border-color: var(--accent);
+  color: var(--gold);
+}
+
+.chip-btn.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.chip-btn.selected-red {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: #ff9e9e;
+  font-weight: 800;
+}
+
+.chip-btn.selected-green {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: #8ee8bc;
+  font-weight: 800;
+}
+
+.time-tap-box {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.btn-now {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--gold);
+  padding: 9px 11px;
+  border-radius: 8px;
+  font-size: 0.77rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.btn-now:hover {
+  background: var(--accent);
+  color: #0c0e12;
+}
+
+/* Tabelas */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-top: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  background: var(--bg-card);
+}
+
+th, td {
+  padding: 11px 13px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  font-size: 0.88rem;
+}
+
+th {
+  background: #1d222b;
+  color: var(--gold);
+  font-weight: 800;
+}
+
+tr:last-child td { border-bottom: none; }
+
+/* DD Form 1380 Estilos Específicos */
+.dd1380-banner {
+  background: linear-gradient(135deg, #1d222b 0%, #12151b 100%);
+  border: 1.5px solid var(--accent);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.dd1380-card-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.dd1380-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.dd1380-box-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.num-badge {
+  background: var(--accent);
+  color: #0c0e12;
+  font-weight: 900;
+  font-size: 0.76rem;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sig-pad-wrap {
+  background: #0a0c10;
+  border: 1px dashed var(--accent);
+  border-radius: 8px;
+  position: relative;
+  height: 120px;
+  touch-action: none;
+}
+
+#dd1380-sig-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.sig-clear-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(25, 29, 36, 0.92);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.output-preview {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.83rem;
+  color: #e6ebf2;
+  white-space: pre-wrap;
+  background: #0b0d11;
+  border: 1px solid var(--accent-strong);
+  border-radius: 8px;
+  padding: 14px;
+  max-height: 420px;
+  overflow-y: auto;
+  margin: 12px 0;
+}
+
+/* Toast e Botão Voltar ao Topo */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 18px;
+  background: #191d24;
+  color: var(--gold);
+  border: 1px solid var(--accent);
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 750;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  z-index: 10005;
+  display: none;
+  pointer-events: none;
+}
+
+.back-to-top-btn {
+  position: fixed;
+  bottom: 22px;
+  left: 22px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #293140 0%, #191d24 100%);
+  border: 2px solid var(--accent);
+  color: var(--gold);
+  font-size: 1.35rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.65);
+  z-index: 9998;
+  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.back-to-top-btn:hover {
+  background: linear-gradient(180deg, #353f52 0%, #222730 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(212, 180, 106, 0.35);
+}
+
+/* Cabeçalho exclusivo de Impressão */
+.print-only-header {
+  display: none;
+}
+
+/* ============================================================================
+   IMPRESSÃO LIMPA (@media print) — LEGÍVEL EM PAPEL A4 / CARTA
+============================================================================ */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt !important;
+    line-height: 1.4 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  header.app-header,
+  .nav-grid,
+  .back-to-top-btn,
+  .toast,
+  .no-print,
+  .btn-now,
+  .sig-clear-btn,
+  .mode-switch-group,
+  .offline-bar,
+  .mode-switcher-bar {
+    display: none !important;
+  }
+
+  .print-only-header {
+    display: block !important;
+    border-bottom: 2px solid #000000 !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .print-only-header h1 {
+    font-size: 14pt !important;
+    font-weight: 800 !important;
+    color: #000000 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .print-only-header p {
+    font-size: 9pt !important;
+    color: #222222 !important;
+  }
+
+  .panel,
+  .dd1380-card-box,
+  .line-box-card,
+  .card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #333333 !important;
+    border-radius: 4px !important;
+    padding: 10px !important;
+    margin-bottom: 10px !important;
+    page-break-inside: avoid;
+  }
+
+  .dd1380-banner {
+    background: #f2f2f2 !important;
+    color: #000000 !important;
+    border: 1.5px solid #000000 !important;
+    padding: 10px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .module-title,
+  .dd1380-box-title,
+  .line-box-badge,
+  h2, h3, h4, label, strong, th {
+    color: #000000 !important;
+  }
+
+  .num-badge {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 1px solid #000000 !important;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="time"],
+  input[type="date"],
+  select,
+  textarea {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #666666 !important;
+    padding: 5px 7px !important;
+    font-size: 9.5pt !important;
+  }
+
+  .chip-btn {
+    background: #ffffff !important;
+    color: #555555 !important;
+    border: 1px solid #aaaaaa !important;
+    padding: 3px 7px !important;
+    font-size: 8.5pt !important;
+  }
+
+  .chip-btn.selected,
+  .chip-btn.selected-red,
+  .chip-btn.selected-green {
+    background: #e5e5e5 !important;
+    color: #000000 !important;
+    border: 1.5px solid #000000 !important;
+    font-weight: 800 !important;
+  }
+
+  table, th, td {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #444444 !important;
+    padding: 5px 7px !important;
+    font-size: 9pt !important;
+  }
+
+  .sig-pad-wrap {
+    background: #ffffff !important;
+    border: 1px solid #000000 !important;
+    height: 85px !important;
+  }
+
+  .output-preview {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+    max-height: none !important;
+    font-size: 9pt !important;
+    padding: 8px !important;
+  }
+}
+</style>
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guia APH">
+<meta property="og:title" content="Guia de APH de Combate Militar — Instrutor Almeida">
+<meta property="og:image" content="icon-512.png">
+</head>
+<body>
+<div class="container">
+  <!-- CABEÇALHO EXCLUSIVO PARA IMPRESSÃO LIMPA -->
+  <div class="print-only-header">
+    <h1>GUIA DE APH DE COMBATE MILITAR — CARTÃO DE ATENDIMENTO AO FERIDO (DD Form 1380)</h1>
+    <p>Criado por: <strong>Marcelo Almeida de Souza</strong> • Baseado nas Diretrizes CoTCCC (Comitê de Atendimento Tático a Feridos em Combate) — 01 de Maio de 2026</p>
+  </div>
+
+  <!-- FOLHA DE ROSTO / CABEÇALHO GLOBAL -->
+  <header class="app-header">
+    <div class="header-top">
+      <h1>Guia de APH de Combate Militar</h1>
+      <span class="version-pill">CoTCCC • 01 de Maio de 2026</span>
+    </div>
+    <div class="author-credit">
+      <span>Criado por: <strong>Marcelo Almeida de Souza</strong></span>
+    </div>
+    <p class="header-sub">
+      Manual interativo de consulta rápida e formação operacional em Atendimento Pré-Hospitalar (APH) de Combate: as 3 Fases do Atendimento Tático — CUF (Cuidados Sob Fogo), TFC (Cuidados Táticos em Campo) e TACEVAC (Evacuação Tática) —, Farmacologia Tática 2026 e Cartão Digital DD Form 1380 (Formulário do Departamento de Defesa 1380).
+    </p>
+
+    <!-- BARRA DE FUNCIONAMENTO 100% OFFLINE E PERSISTÊNCIA -->
+    <div class="offline-bar" role="region" aria-label="Status Offline e Persistência Local">
+      <div class="offline-status-badge">
+        <span class="status-dot" id="offlineStatusDot"></span>
+        <span id="offlineStatusText">100% Offline Ativo • Salvamento Automático (localStorage) Habilitado</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="action-btn sm" id="btnDownloadOfflineHtml" title="Baixar arquivo HTML completo para uso sem internet no celular ou computador">
+          Baixar Cópia 100% Offline (.html)
+        </button>
+      </div>
+    </div>
+
+    <!-- SELETOR GLOBAL DE MODO -->
+    <div class="mode-switcher-bar" role="region" aria-label="Seletor Global de Modo">
+      <span class="mode-switcher-label">Modo de Visualização Global:</span>
+      <div class="mode-switch-group" role="tablist" aria-label="Alternar entre Modo Educacional e Modo Operacional">
+        <button type="button" class="mode-switch-btn active" data-mode="educacional" role="tab" aria-selected="true">
+          Modo Educacional
+        </button>
+        <button type="button" class="mode-switch-btn" data-mode="operacional" role="tab" aria-selected="false">
+          Modo Operacional
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGAÇÃO PRINCIPAL: EXATAMENTE 5 ABAS DELIMITADAS -->
+  <nav class="nav-grid" id="mainNavGrid" aria-label="Navegação Principal do Guia de APH de Combate Militar">
+    <button type="button" class="nav-btn active" data-tab="cap1">
+      <span class="nav-tag">Fase 01</span>
+      <span>Capítulo 1 • Cuidados Sob Fogo (CUF)</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="cap2">
+      <span class="nav-tag">Fase 02 • Protocolo MARCH PAWS</span>
+      <span>Capítulo 2 • Cuidados Táticos em Campo (TFC)</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="cap3">
+      <span class="nav-tag">Fase 03 • 9-Line & MIST</span>
+      <span>Capítulo 3 • Evacuação Tática (TACEVAC)</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="cap4">
+      <span class="nav-tag">Farmácia Tática 2026</span>
+      <span>Capítulo 4 • Farmacologia e Medicações</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="dd1380">
+      <span class="nav-tag">Cartão Oficial de Baixa</span>
+      <span>DD Form 1380 • Cartão TCCC Digital</span>
+    </button>
+  </nav>
+
+  <!-- =======================================================================
+       CAPÍTULO 1 • CUIDADOS SOB FOGO (CUF)
+  ======================================================================== -->
+  <section id="tab-cap1" class="panel tab-section active-tab" style="display:block;">
+    <div class="module-header-bar">
+      <div>
+        <h2 class="module-title">Capítulo 1 • Cuidados Sob Fogo ou Ameaça Direta — CUF (Care Under Fire)</h2>
+        <p class="module-lead">
+          Atendimento prestado enquanto o socorrista e o ferido ainda estão sob fogo inimigo efetivo: superioridade de fogo, autoajuda, contenção de hemorragia exsanguinante com torniquete sobre o uniforme e extração rápida para cobertura.
+        </p>
+      </div>
+      <div class="mode-switch-group" role="tablist">
+        <button type="button" class="mode-switch-btn active" data-mode="educacional" role="tab" aria-selected="true">Educacional</button>
+        <button type="button" class="mode-switch-btn" data-mode="operacional" role="tab" aria-selected="false">Operacional</button>
+      </div>
+    </div>
+
+    <!-- MODO EDUCACIONAL CAP 1 -->
+    <div class="mode-view active-mode" data-mode-content="educacional" style="display:block;">
+      <div class="rule-banner">
+        <h3>Regra de Ouro da Fase 1 — CUF (Care Under Fire / Cuidados Sob Fogo)</h3>
+        <p>
+          <strong>O melhor remédio no campo de batalha é a superioridade de fogo.</strong> Sob fogo inimigo efetivo, responder ao fogo, buscar abrigo e impedir novas baixas têm prioridade absoluta sobre qualquer procedimento médico complexo.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="cat-badge cat-danger">Passos 1 a 4 • Superioridade de Fogo & Abrigo</span>
+          <h3>Engajamento, Autoajuda e Movimentação para Cobertura</h3>
+          <ul class="clean-list">
+            <li><strong>1. Retornar fogo e buscar cobertura:</strong> Neutralize ou suprima a ameaça imediata antes de expor a equipe.</li>
+            <li><strong>2. Manter o combatente engajado:</strong> Oriente ou espere que o ferido permaneça engajado como combatente, se tiver condições físicas e cognitivas.</li>
+            <li><strong>3. Autoajuda (Self-Aid) e Cobertura:</strong> Instrua o ferido a mover-se para abrigo e aplicar autoajuda (torniquete próprio) se capaz; quando taticamente viável, mova ou arraste o ferido para cobertura.</li>
+            <li><strong>4. Prevenir ferimentos adicionais:</strong> Mantenha o ferido protegido contra fogo contínuo e estilhaços.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="cat-badge cat-gold">Passo 5 • Incêndios & Veículos</span>
+          <h3>Extração de Estruturas e Veículos em Chamas</h3>
+          <ul class="clean-list">
+            <li><strong>Extração Imediata:</strong> Feridos devem ser extraídos rapidamente de veículos ou edificações em chamas e levados para locais de segurança relativa.</li>
+            <li><strong>Interromper a Queimadura:</strong> Faça o que for necessário para interromper o processo ativo de combustão (rolar no chão, abafar chamas, remover equipamentos incendiados).</li>
+            <li><strong>Atenção Tática:</strong> Afaste-se do perímetro de explosão secundária de munição e combustível antes de iniciar cuidados prolongados.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="cat-badge cat-danger">Passo 6 • Única Intervenção Médica na Fase CUF (Cuidados Sob Fogo)</span>
+        <h3>Controle de Hemorragia Externa com Risco de Vida — Técnica "High and Tight" (Alto e Apertado)</h3>
+        <ul class="clean-list">
+          <li><strong>Viabilidade Tática:</strong> Interrompa hemorragias externas ameaçadoras à vida apenas se for taticamente viável.</li>
+          <li><strong>Autoajuda Prioritária:</strong> Oriente o próprio ferido a conter o sangramento por autoajuda, se for capaz.</li>
+          <li><strong>Equipamento Homologado:</strong> Utilize exclusivamente um torniquete de extremidade recomendado pelo <strong>CoTCCC (Committee on Tactical Combat Casualty Care — Comitê de Atendimento Tático a Feridos em Combate)</strong> para hemorragias anatômica e tecnicamente passíveis de torniquete.</li>
+          <li><strong>Aplicação Sobre o Uniforme:</strong> Aplique o torniquete <strong>sobre o uniforme</strong>, claramente proximal (acima) ao(s) local(is) do sangramento.</li>
+          <li><strong>Técnica "High and Tight" (Alto e Apertado):</strong> Se o ponto exato do sangramento não for prontamente aparente, posicione o torniquete o mais alto (proximal, na raiz do membro ferido) e apertado possível e mova o ferido para cobertura.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="cat-badge cat-info">Passo 7 • Via Aérea na Fase 1</span>
+        <h3>Postergação do Manejo de Vias Aéreas para a Fase TFC (Cuidados Táticos em Campo)</h3>
+        <p>
+          O manejo avançado de vias aéreas é geralmente melhor postergado até a fase <strong>TFC (Tactical Field Care — Cuidados Táticos em Campo)</strong>, quando o ferido e o socorrista já estiverem em cobertura. Expor-se sob fogo para manipular via aérea aumenta drasticamente a letalidade da equipe.
+        </p>
+      </div>
+
+      <div class="card">
+        <span class="cat-badge cat-success">Microchecagem Formativa • Capítulo 1 (Sem Nota)</span>
+        <h3>Teste Rápido de Decisão Sob Fogo</h3>
+        <p>Durante uma emboscada com fogo direto ativo, um operador sofre sangramento arterial pulsátil na coxa esquerda através da calça tática. Qual é a ação correta na fase CUF (Cuidados Sob Fogo)?</p>
+        <button type="button" class="choice-btn" data-cuf-check="a">A) Cortar o uniforme com tesoura de ponta romba, limpar o sangue para visualizar o vaso e aplicar o torniquete 5 a 7,5 cm (2–3 polegadas) acima na pele.</button>
+        <button type="button" class="choice-btn" data-cuf-check="b">B) Responder ao fogo, buscar abrigo e aplicar um torniquete homologado sobre o uniforme, claramente proximal ou "high and tight" (alto e apertado), movendo o ferido para cobertura.</button>
+        <button type="button" class="choice-btn" data-cuf-check="c">C) Inserir cânula nasofaríngea, puncionar acesso venoso calibre 18G e administrar 2 g de TXA (Ácido Tranexâmico) ainda na zona batida pelo fogo.</button>
+        <div id="cufCheckFeedback" class="sim-status status-attenuated" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- MODO OPERACIONAL CAP 1 -->
+    <div class="mode-view" data-mode-content="operacional" style="display:none;">
+      <div class="aph-quick-box">
+        <strong>Modo Operacional • Fase 1 — CUF (Cuidados Sob Fogo):</strong> Acionamento rápido de protocolo sob fogo, cronômetro imediato de torniquete (salvo automaticamente contra recarregamento) e alerta de conversão futura na fase TFC (Cuidados Táticos em Campo).
+      </div>
+
+      <div class="sim-box">
+        <h3>1. Painel de Decisão Rápida — CUF (Cuidados Sob Fogo)</h3>
+        <div class="selector-panel">
+          <div class="selector-grid" id="cufActionSelector">
+            <button type="button" class="selector-item-btn selected" data-cuf-scen="fogo_ativo">Fogo Inimigo Ativo + Sangramento de Membro</button>
+            <button type="button" class="selector-item-btn" data-cuf-scen="veiculo_chamas">Veículo ou Estrutura em Chamas</button>
+            <button type="button" class="selector-item-btn" data-cuf-scen="inconsciente_fogo">Ferido Inconsciente na Zona Batida</button>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="single-info-card">
+            <span class="single-info-label">Ação Tática Prioritária</span>
+            <div class="single-info-text" id="cufOpTacticalText">-</div>
+          </div>
+          <div class="single-info-card">
+            <span class="single-info-label">Intervenção Médica Permitida</span>
+            <div class="single-info-text" id="cufOpMedicalText">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <h3>2. Cronômetro Persistente e Registro Rápido de Torniquete CUF</h3>
+        <div class="grid-3">
+          <div class="line-box-card">
+            <span class="line-box-badge">Cronômetro Ativo (Persistente)</span>
+            <div class="metric-tile-value" id="cufTqClock" style="font-size:1.55rem; margin:4px 0;">00:00:00</div>
+            <div class="metric-tile-sub" id="cufTqTimestamp">Aguardando disparo</div>
+            <div style="display:flex; gap:8px; margin-top:10px;">
+              <button type="button" class="action-btn gold" id="btnStartCufTq">Aplicar Agora</button>
+              <button type="button" class="action-btn secondary" id="btnResetCufTq">Zerar</button>
+            </div>
+          </div>
+          <div class="line-box-card">
+            <span class="line-box-badge">Membro & Técnica</span>
+            <div class="form-group">
+              <label for="cufTqLimb">Extremidade Afetada</label>
+              <select id="cufTqLimb">
+                <option value="MSD (Membro Superior Direito)">MSD (Membro Superior Direito)</option>
+                <option value="MSE (Membro Superior Esquerdo)">MSE (Membro Superior Esquerdo)</option>
+                <option value="MID (Membro Inferior Direito)">MID (Membro Inferior Direito)</option>
+                <option value="MIE (Membro Inferior Esquerdo)">MIE (Membro Inferior Esquerdo)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cufTqPos">Posicionamento na Fase CUF</label>
+              <select id="cufTqPos">
+                <option value="High and Tight — Alto e Apertado (sobre uniforme)">High and Tight — Alto e Apertado (sobre uniforme)</option>
+                <option value="Proximal visível (sobre uniforme)">Proximal visível (sobre uniforme)</option>
+              </select>
+            </div>
+          </div>
+          <div class="line-box-card">
+            <span class="line-box-badge">Lembrete para Fase TFC (Cuidados Táticos em Campo)</span>
+            <p style="font-size:0.86rem; color:var(--text);">
+              Assim que alcançar cobertura (TFC): expor a ferida, aplicar novo torniquete <strong>diretamente na pele 5 a 7,5 cm (2–3 polegadas)</strong> acima do sangramento, soltar o torniquete colocado sobre o uniforme e avaliar conversão em <strong>menos de 2 horas</strong> se não houver choque nem amputação.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <h3>3. Gerador de Resumo Copiável • Fase 1 — CUF (Cuidados Sob Fogo)</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="cufOpId">Identificador do Ferido / Indicativo</label>
+            <input type="text" id="cufOpId" placeholder="Ex.: Alfa-02 / Ferido 01" />
+          </div>
+          <div class="form-group">
+            <label for="cufOpNotes">Observações Táticas / Extração</label>
+            <input type="text" id="cufOpNotes" placeholder="Ex.: Extraído de viatura para abrigo; torniquete MID aplicado" />
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+          <button type="button" class="action-btn" id="btnGenCufSummary">Gerar e Copiar Resumo CUF</button>
+          <button type="button" class="action-btn secondary" id="btnClearCufSummary">Limpar</button>
+        </div>
+        <div class="form-group" id="cufSummaryWrap" style="display:none; margin-top:12px;">
+          <label for="cufSummaryText">Resumo Formatado CUF</label>
+          <textarea id="cufSummaryText" rows="6" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CAPÍTULO 2 • CUIDADOS TÁTICOS EM CAMPO (TFC — MARCH PAWS)
+  ======================================================================== -->
+  <section id="tab-cap2" class="panel tab-section" style="display:none;">
+    <div class="module-header-bar">
+      <div>
+        <h2 class="module-title">Capítulo 2 • Cuidados Táticos em Campo — TFC (Tactical Field Care / Protocolo MARCH PAWS)</h2>
+        <p class="module-lead">
+          Atendimento após cobertura e estabelecimento de perímetro de segurança: protocolo MARCH PAWS (Hemorragia Massiva, Via Aérea, Respiração, Circulação, Hipotermia/Trauma Craniano, Dor, Antibióticos, Feridas e Fraturas) conforme Diretrizes de 01 de Maio de 2026.
+        </p>
+      </div>
+      <div class="mode-switch-group" role="tablist">
+        <button type="button" class="mode-switch-btn active" data-mode="educacional" role="tab" aria-selected="true">Educacional</button>
+        <button type="button" class="mode-switch-btn" data-mode="operacional" role="tab" aria-selected="false">Operacional</button>
+      </div>
+    </div>
+
+    <!-- MODO EDUCACIONAL CAP 2 -->
+    <div class="mode-view active-mode" data-mode-content="educacional" style="display:block;">
+      <div class="aph-quick-box">
+        <strong>Passos 1 e 2 (Pré-MARCH):</strong> Estabelecer <strong>perímetro de segurança</strong> conforme SOP (Standard Operating Procedures — Procedimentos Operacionais Padrão) da unidade, manter consciência situacional tática e realizar <strong>triagem de múltiplas vítimas</strong>. Desarmar imediatamente combatentes com alteração do estado mental.
+      </div>
+
+      <!-- M -->
+      <div class="card">
+        <span class="cat-badge cat-danger">M • Massive Hemorrhage (Hemorragia Massiva — Seção 3)</span>
+        <h3>Hemorragia Massiva: Torniquete na Pele, Agentes Hemostáticos, XStat e iTClamp</h3>
+        <ul class="clean-list">
+          <li><strong>Torniquete de Extremidade na Pele:</strong> Para hemorragia externa ameaçadora à vida ou qualquer amputação traumática, aplique torniquete homologado pelo CoTCCC (Comitê de Atendimento Tático a Feridos em Combate) <strong>diretamente na pele, 5 a 7,5 cm (2 a 3 polegadas) acima</strong> do sangramento. Se o 1º não controlar o sangramento, aplique um <strong>2º torniquete lado a lado</strong> com o primeiro.</li>
+          <li><strong>Curativos Hemostáticos (feridas compressíveis não passíveis de torniquete):</strong> <strong>Combat Gauze</strong> (gaze hemostática impregnada com caulim) é o curativo hemostático de escolha. Alternativas aprovadas: <strong>Celox Gauze</strong>, <strong>ChitoGauze</strong> (gazes de quitosana) ou <strong>XStat</strong> (seringa aplicadora de mini-esponjas hemostáticas expansíveis, ideal para feridas juncionais profundas e de trajeto estreito).</li>
+          <li><strong>Técnica de Empacotamento e Pressão:</strong> Aplicar curativo hemostático com <strong>pelo menos 3 minutos de pressão direta</strong> (opcional para XStat). Se um curativo falhar, remova-o e aplique um novo. <em>Nota: o XStat NÃO deve ser removido em campo; se necessário, aplique mais XStat, outro hemostático ou bandagem compressiva por cima.</em></li>
+          <li><strong>Torniquete Juncional:</strong> Se o sítio anatômico (axila, virilha, pelve) for compatível, aplique imediatamente assim que estiver pronto. Enquanto prepara, mantenha curativo hemostático com pressão direta.</li>
+          <li><strong>iTClamp (Dispositivo Mecânico de Aproximação de Bordas da Ferida — Cabeça, Pescoço e Juncional):</strong> Pode ser usado sozinho ou associado a hemostático/XStat. Na cabeça e pescoço, onde as bordas podem ser facilmente reaproximadas, pode ser opção primária (empacotar antes com hemostático/XStat se apropriado). Não requer pressão direta adicional. <strong>NÃO aplicar sobre o olho/pálpebra ou a menos de 1 cm da órbita.</strong> No pescoço, vigiar frequentemente a via aérea quanto a hematoma expansivo.</li>
+          <li><strong>Avaliação Inicial de Choque:</strong> Verificar alteração do estado mental (na ausência de TCE — Traumatismo Cranioencefálico) e/ou pulso radial fraco ou ausente.</li>
+        </ul>
+      </div>
+
+      <!-- A -->
+      <div class="card">
+        <span class="cat-badge cat-gold">A • Airway Management (Manejo de Vias Aéreas — Seção 4)</span>
+        <h3>Manejo de Vias Aéreas e Cricotireoidotomia Cirúrgica</h3>
+        <ul class="clean-list">
+          <li><strong>Posicionamento:</strong> Permitir que o ferido <strong>consciente</strong> assuma qualquer posição que melhor proteja sua via aérea (incluindo sentar-se e inclinar-se para frente). Colocar o ferido <strong>inconsciente</strong> em posição de recuperação (decúbito lateral), cabeça inclinada para trás e queixo afastado do peito; aspirar secreções/sangue se disponível.</li>
+          <li><strong>Cricotireoidotomia Cirúrgica (obstrução traumática intratável por fratura facial, lesão direta, sangue, deformidade ou queimadura):</strong>
+            <br>1) Técnica cirúrgica aberta guiada por <strong>Bougie</strong> (introdutor traqueal flexível — preferencial) OU técnica cirúrgica aberta padrão;
+            <br>2) Cânula com flange e balonete (cuff) de <strong>diâmetro externo &lt; 10 mm</strong>, <strong>diâmetro interno de 6–7 mm</strong> e <strong>comprimento intratraqueal de 5–8 cm</strong>;
+            <br>3) Confirmar posicionamento com <strong>capnografia contínua — EtCO2 (End-Tidal Carbon Dioxide / Dióxido de Carbono Expirado)</strong>;
+            <br>4) Usar <strong>lidocaína</strong> local se o ferido estiver consciente.
+          </li>
+          <li><strong>Monitoramento e Coluna Cervical:</strong> Reavaliar SpO2 (Saturação Periférica de Oxigênio), EtCO2 (Dióxido de Carbono Expirado) e permeabilidade frequentemente. <strong>A estabilização da coluna cervical NÃO é necessária para feridos que sofreram apenas trauma penetrante.</strong></li>
+        </ul>
+      </div>
+
+      <!-- R -->
+      <div class="card">
+        <span class="cat-badge cat-info">R • Respiration / Breathing (Respiração e Ventilação — Seção 5)</span>
+        <h3>Pneumotórax Hipertensivo — NDC (Descompressão por Agulha) e Ferida Torácica Aberta</h3>
+        <ul class="clean-list">
+          <li><strong>Suspeita de Pneumotórax Hipertensivo:</strong> Trauma significativo de torso ou explosão primária + ≥ 1 sinal: desconforto respiratório grave/progressivo; taquipneia grave/progressiva; murmúrio vesicular ausente ou acentuadamente reduzido unilateralmente; <strong>SpO2 (Saturação Periférica de Oxigênio) &lt; 90%</strong>; choque; ou PCR (Parada Cardiorrespiratória) traumática sem ferimentos obviamente fatais.</li>
+          <li><strong>Descompressão por Agulha — NDC (Needle Decompression):</strong> Se houver selo de tórax, fazer alívio valvulado (<em>burp</em> — levantar brevemente a borda do selo para liberar ar represado) ou remover. Usar agulha/cateter <strong>calibre 14G ou 10G de 8,25 cm (3,25 polegadas)</strong> no lado da lesão: <strong>5º EIC (Espaço Intercostal) na LAA (Linha Axilar Anterior)</strong> OU <strong>2º EIC na LHC (Linha Hemiclavicular — nunca medial à linha mamilar)</strong>. Inserir perpendicular à parede torácica, logo acima da borda superior da costela inferior, até o canhão; segurar <strong>5–10 segundos</strong>; remover a agulha e deixar o cateter.</li>
+          <li><strong>PCR (Parada Cardiorrespiratória) Traumática de Torso/Explosão:</strong> Descomprimir <strong>ambos os lados do tórax</strong> antes de interromper o atendimento.</li>
+          <li><strong>Falha ou Recorrência da NDC (Descompressão por Agulha):</strong> Se a 1ª descompressão falhar, realizar 2ª descompressão no mesmo lado no outro sítio recomendado com novo cateter (e considerar lado oposto). Se houve sucesso e os sintomas voltaram, repetir descompressão no mesmo local com novo cateter.</li>
+          <li><strong>Selo de Tórax & Ventilação:</strong> Aplicar imediatamente <strong>selo de tórax valvulado</strong> (ou não valvulado se indisponível) em feridas abertas/aspirativas. Manter <strong>SpO2 ≥ 92%</strong> com oxigênio suplementar em TCE (Traumatismo Cranioencefálico) moderado/grave. Se hipóxia incorrigível (SpO2 &lt; 90%, ou &lt; 92% no TCE), inserir NPA (Nasopharyngeal Airway — Cânula Nasofaríngea) e ventilar com BVM (Bag-Valve-Mask — Bolsa-Válvula-Máscara) de 1000 mL.</li>
+        </ul>
+      </div>
+
+      <!-- C -->
+      <div class="card">
+        <span class="cat-badge cat-danger">C • Circulation (Circulação e Ressuscitação — Seção 6)</span>
+        <h3>Cinta Pélvica, TXA (Ácido Tranexâmico), Hemoderivados, Cálcio e Conversão de Torniquete</h3>
+        <ul class="clean-list">
+          <li><strong>Cinta Pélvica:</strong> Aplicar em trauma contuso grave ou explosão com ≥ 1 indicação: dor pélvica, amputação/quase-amputação maior de MMII (Membros Inferiores), exame físico sugestivo de fratura pélvica, inconsciência ou choque.</li>
+          <li><strong>Acesso Vascular & TXA (Ácido Tranexâmico):</strong> Acesso IV (Intravenoso) calibre <strong>18G</strong> ou dispositivo salinizado (<em>saline lock</em>) preferencial, ou acesso IO (Intraósseo) se não obtido rapidamente. Administrar <strong>2 g de TXA (Ácido Tranexâmico)</strong> IV/IO lento o mais rápido possível, <strong>NUNCA após 3 horas da lesão</strong>, se houver provável necessidade de transfusão OU TCE (Traumatismo Cranioencefálico) significativo / alteração mental por explosão ou trauma contuso.</li>
+          <li><strong>Ordem de Preferência de Fluidos no Choque Hemorrágico:</strong> (1) Sangue total tipo O de baixo título refrigerado &rarr; (2) Sangue total tipo O de baixo título fresco pré-triado &rarr; (3) Plasma, concentrado de hemácias e plaquetas na proporção 1:1:1 &rarr; (4) Plasma e concentrado de hemácias 1:1 &rarr; (5) Plasma isolado ou concentrado de hemácias isolado. (Usar fator Rh positivo se Rh negativo indisponível).</li>
+          <li><strong>Metas de Ressuscitação & Cálcio:</strong> Reavaliar após cada unidade; parar ao obter <strong>pulso radial palpável, melhora mental ou PAS (Pressão Arterial Sistólica) ≥ 100 mmHg</strong> (no TCE — Traumatismo Cranioencefálico, manter <strong>PAS &gt; 100 mmHg</strong>). Administrar <strong>1 g de Cálcio</strong> (30 mL de gluconato de cálcio 10% ou 10 mL de cloreto de cálcio 10%) IV/IO após o <strong>1º hemoderivado</strong>. Se não estiver em choque, não dar fluidos IV (líquidos VO — Via Oral — permitidos se consciente).</li>
+          <li><strong>Choque Refratário:</strong> Suspeitar de pneumotórax hipertensivo não tratado (repetir NDC — Descompressão por Agulha — ou toracostomia digital/dreno no 5º EIC na LAA conforme habilitação).</li>
+          <li><strong>Reavaliação e Conversão de Torniquete:</strong> Expor ferida; reposicionar torniquete colocado sobre o uniforme aplicando novo torniquete direto na pele (5 a 7,5 cm acima) e soltando o 1º. Converter para curativo hemostático/compressivo em <strong>&lt; 2 horas</strong> se: (1) sem choque, (2) monitoramento contínuo possível e (3) não for amputação. Socorristas básicos — ASM (All Service Members — Todos os Combatentes) e CLS (Combat Lifesaver — Socorrista de Combate) — não devem converter após 2h sem direção médica avançada. <strong>NÃO remover torniquete &gt; 6 horas</strong> em campo sem suporte laboratorial e monitoramento avançado.</li>
+        </ul>
+      </div>
+
+      <!-- H + PAWS -->
+      <div class="card">
+        <span class="cat-badge cat-info">H & PAWS • Hipotermia, TCE, Olho, Queimaduras, Fraturas, RCP e Documentação (Seções 7–20)</span>
+        <h3>Prevenção de Hipotermia e Cuidados Complementares</h3>
+        <ul class="clean-list">
+          <li><strong>Prevenção de Hipotermia (Seção 7):</strong> Isolar do solo frio imediatamente; trocar roupas molhadas; manta de aquecimento ativo no tórax anterior e axilas (<strong>não colocar direto na pele nem envolver o tronco</strong>); saco impermeável + saco de dormir isolado (conjunto HPMK — Hypothermia Prevention and Management Kit / Kit de Prevenção e Manejo de Hipotermia); aquecedor de fluidos IV/IO a bateria até <strong>150 mL/min com saída a 38°C</strong>.</li>
+          <li><strong>TCE (Traumatismo Cranioencefálico) Moderado/Grave (Seção 8):</strong> Incapaz de seguir comandos simples &gt; 10 min pós-lesão. Evacuar urgente para neurocirurgia (<strong>&lt; 5h</strong>). Metas: <strong>SpO2 ≥ 92%</strong>, <strong>PAS (Pressão Arterial Sistólica) &gt; 100 mmHg</strong> (1–2 unidades de plasma se sem hemorragia; choque hemorrágico tem prioridade), <strong>EtCO2 (Dióxido de Carbono Expirado) 35–45 mmHg</strong> (ou 10 irpm — incursões respiratórias por minuto / 1 respiração a cada 6s). Elevar cabeceira <strong>&gt; 30°</strong> se sem choque e afrouxar colar cervical. <strong>Herniação cerebral</strong> (pupilas assimétricas/fixas/dilatadas ou posturação anormal): <strong>250 mL de solução salina hipertônica 3% ou 5% OU 30 mL a 23,4%</strong> IV/IO em ≥ 10 min + lavagem salina (repetir 1x em 20 min se sem resposta; não usar profilaticamente). TCE penetrante/fratura aberta: curativo de superfície (<strong>NÃO empacotar cavidade nem suturar/grampear</strong>). Reavaliar exame neurológico a cada 5–10 min.</li>
+          <li><strong>Trauma Ocular Penetrante (Seção 9):</strong> Teste rápido de acuidade visual, <strong>escudo ocular rígido</strong> (NUNCA tampão compressivo) e Ceftriaxona 2 g IV/IM ou Cefadroxila 1 g VO (Via Oral).</li>
+          <li><strong>Evisceração Abdominal (Seção 13b):</strong> Enxaguar contaminação grosseira; controlar sangramento; 1 tentativa breve (&lt; 60s) de redução apenas se sem vazamento intestinal/fecal nem sangramento ativo. Se não reduzir, cobrir com material impermeável não aderente transparente e fixar com adesivo. Manter NPO (Nil Per Os — Jejum Absoluto / Nada por Via Oral).</li>
+          <li><strong>Queimaduras (Seção 15):</strong> Vigiar lesão por inalação em queimaduras faciais ou em espaço fechado. Calcular %SCQ (Superfície Corporal Queimada pela Regra dos Nove, arredondar para dezena mais próxima). Curativo seco estéril. Se <strong>&gt; 20% SCQ</strong>: <strong>Regra dos Dez do USAISR (U.S. Army Institute of Surgical Research — Instituto de Pesquisa Cirúrgica do Exército dos EUA)</strong> (%SCQ × 10 mL/h para 40–80 kg; +100 mL/h a cada 10 kg acima de 80 kg) com Ringer Lactato, SF (Soro Fisiológico 0,9%) ou Hextend (solução coloide de hidroxietilamido — máx 1000 mL). Choque hemorrágico tem prioridade.</li>
+          <li><strong>Fraturas, RCP (Reanimação Cardiopulmonar), Comunicação e DD Form 1380 (Seções 16–20):</strong> Imobilizar fraturas e rechecar pulsos distais. Não fazer RCP no campo em trauma penetrante/explosão sem sinais de vida (realizar <strong>NDC — Descompressão por Agulha — bilateral</strong> antes de encerrar em trauma de torso/politrauma). Preencher e fixar <strong>DD Form 1380 (Cartão de Atendimento ao Ferido em Combate)</strong> e preparar para evacuação.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="cat-badge cat-success">Microchecagem Formativa • Capítulo 2 (Sem Nota)</span>
+        <h3>Teste Rápido de Conduta TFC (Cuidados Táticos em Campo)</h3>
+        <p>Um combatente com trauma contuso por explosão apresenta pupila direita fixa e dilatada, PAS (Pressão Arterial Sistólica) 110 mmHg e sem hemorragia externa ativa. Qual a conduta específica para suspeita de herniação cerebral segundo as Diretrizes de 2026?</p>
+        <button type="button" class="choice-btn" data-tfc-check="a">A) Administrar 1000 mL de Hextend (coloide) em infusão rápida e manter o ferido em decúbito dorsal plano (0°).</button>
+        <button type="button" class="choice-btn" data-tfc-check="b">B) Elevar cabeça e torso &gt; 30° (sem choque), afrouxar colar cervical e administrar 250 mL de solução salina hipertônica 3% ou 5% (ou 30 mL a 23,4%) IV/IO em ≥ 10 min seguido de lavagem salina.</button>
+        <button type="button" class="choice-btn" data-tfc-check="c">C) Empacotar qualquer ferida craniana aberta com gaze hemostática e suturar as bordas para conter o líquor.</button>
+        <div id="tfcCheckFeedback" class="sim-status status-attenuated" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- MODO OPERACIONAL CAP 2 -->
+    <div class="mode-view" data-mode-content="operacional" style="display:none;">
+      <div class="aph-quick-box">
+        <strong>Modo Operacional • Fase 2 — TFC (Cuidados Táticos em Campo):</strong> Calculadoras táticas instantâneas com salvamento automático (Queimaduras Regra dos Dez USAISR, Conversão de Torniquete e Alvos Fisiológicos MARCH PAWS).
+      </div>
+
+      <!-- Calculadora Queimaduras USAISR -->
+      <div class="sim-box">
+        <h3>1. Calculadora Persistente de Reposição em Queimaduras • Regra dos Dez (USAISR — Instituto de Pesquisa Cirúrgica do Exército dos EUA)</h3>
+        <div class="grid-2">
+          <div class="line-box-card">
+            <span class="line-box-badge">Superfície Corporal Queimada (% SCQ)</span>
+            <div class="form-group">
+              <label for="tfcBurnTbsa">Arredondar para a dezena mais próxima (%)</label>
+              <input type="number" id="tfcBurnTbsa" min="0" max="100" step="10" value="30" />
+            </div>
+          </div>
+          <div class="line-box-card">
+            <span class="line-box-badge">Peso do Combatente (kg)</span>
+            <div class="form-group">
+              <label for="tfcBurnWeight">Peso Estimado (kg)</label>
+              <input type="number" id="tfcBurnWeight" min="40" max="160" step="5" value="90" />
+            </div>
+          </div>
+        </div>
+        <div class="metric-highlight-grid">
+          <div class="metric-tile">
+            <div class="metric-tile-label">Taxa Inicial IV (Intravenosa) / IO (Intraóssea)</div>
+            <div class="metric-tile-value" id="tfcBurnRateTile">400 mL/h</div>
+            <div class="metric-tile-sub" id="tfcBurnCalcSub">30% × 10 + 100 mL/h (peso 90 kg)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">Fluidos Recomendados</div>
+            <div class="metric-tile-value" style="font-size:1.02rem;">RL / SF 0,9% / Hextend</div>
+            <div class="metric-tile-sub">Hextend (coloide): máximo 1000 mL total</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">Prioridade Clínica</div>
+            <div class="metric-tile-value" style="font-size:1.02rem; color:#f3a6a6;">Choque Hemorrágico 1º</div>
+            <div class="metric-tile-sub">Se choque hemorrágico presente, priorizar Seção 6</div>
+          </div>
+        </div>
+        <div id="tfcBurnAlert" class="sim-status status-attenuated">
+          Queimaduras &gt; 20% SCQ (Superfície Corporal Queimada): iniciar infusão IV/IO assim que obtido acesso vascular. Manter prevenção agressiva de hipotermia.
+        </div>
+      </div>
+
+      <!-- Avaliador de Conversão de Torniquete -->
+      <div class="sim-box">
+        <h3>2. Avaliador de Conversão e Reavaliação de Torniquete (Seção 6g)</h3>
+        <div class="grid-2">
+          <div class="line-box-card">
+            <span class="line-box-badge">Tempo Decorrido desde Aplicação</span>
+            <div class="form-group">
+              <label for="tfcTqMinutes">Minutos decorridos (ex.: 90 = 1h30m)</label>
+              <input type="number" id="tfcTqMinutes" min="0" max="720" value="75" />
+            </div>
+          </div>
+          <div class="line-box-card">
+            <span class="line-box-badge">Critérios Clínicos Obrigatórios</span>
+            <div class="chip-group" id="tfcTqCriteriaChips">
+              <button type="button" class="chip-btn selected-green" data-tqcrit="no_shock">1. Sem Choque</button>
+              <button type="button" class="chip-btn selected-green" data-tqcrit="can_monitor">2. Monitoramento Contínuo</button>
+              <button type="button" class="chip-btn selected-green" data-tqcrit="not_amputation">3. Não é Amputação</button>
+            </div>
+          </div>
+        </div>
+        <div id="tfcTqDecisionBox" class="sim-status status-blocked"></div>
+      </div>
+
+      <!-- Resumo Rápido TFC -->
+      <div class="sim-box">
+        <h3>3. Gerador de Resumo Copiável • Fase 2 — TFC (Protocolo MARCH PAWS)</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="tfcOpMarches">Intervenções M-A-R-C-H Realizadas</label>
+            <input type="text" id="tfcOpMarches" placeholder="Ex.: Torniquete pele MID 09:10; Selo tórax E; TXA 2g IV; 1U Sangue Total + Cálcio 1g" />
+          </div>
+          <div class="form-group">
+            <label for="tfcOpPaws">Intervenções P-A-W-S / TCE / Queimaduras</label>
+            <input type="text" id="tfcOpPaws" placeholder="Ex.: Cetamina 50mg IN; Ceftriaxona 2g IV; Manta térmica" />
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
+          <button type="button" class="action-btn" id="btnGenTfcSummary">Gerar e Copiar Resumo TFC</button>
+          <button type="button" class="action-btn secondary" id="btnClearTfcSummary">Limpar</button>
+        </div>
+        <div class="form-group" id="tfcSummaryWrap" style="display:none; margin-top:12px;">
+          <label for="tfcSummaryText">Resumo Formatado TFC</label>
+          <textarea id="tfcSummaryText" rows="7" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CAPÍTULO 3 • EVACUAÇÃO TÁTICA (TACEVAC — 9-LINE & MIST ESTRUTURADO)
+  ======================================================================== -->
+  <section id="tab-cap3" class="panel tab-section" style="display:none;">
+    <div class="module-header-bar">
+      <div>
+        <h2 class="module-title">Capítulo 3 • Cuidados na Evacuação Tática — TACEVAC (Tactical Evacuation Care)</h2>
+        <p class="module-lead">
+          Princípios de Evacuação Tática (CASEVAC e MEDEVAC — Publicação Conjunta 4-02): transição de cuidado, oxigenoterapia, intubação, RCP na evacuação e Checklist Estruturado 9-Line / MIST para passagem via rádio.
+        </p>
+      </div>
+      <div class="mode-switch-group" role="tablist">
+        <button type="button" class="mode-switch-btn active" data-mode="educacional" role="tab" aria-selected="true">Educacional</button>
+        <button type="button" class="mode-switch-btn" data-mode="operacional" role="tab" aria-selected="false">Operacional</button>
+      </div>
+    </div>
+
+    <!-- MODO EDUCACIONAL CAP 3 -->
+    <div class="mode-view active-mode" data-mode-content="educacional" style="display:block;">
+      <div class="aph-quick-box">
+        <strong>Definição Doutrinária:</strong> O termo <strong>TACEVAC (Tactical Evacuation — Evacuação Tática)</strong> engloba tanto <strong>CASEVAC (Casualty Evacuation — Evacuação de Feridos em plataformas não médicas de oportunidade)</strong> quanto <strong>MEDEVAC (Medical Evacuation — Evacuação Médica dedicada e equipada com equipe de saúde)</strong>.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="cat-badge cat-gold">Passo 1 • Transição de Cuidado</span>
+          <h3>Segurança, Embarque e Reavaliação Integral</h3>
+          <ul class="clean-list">
+            <li><strong>Segurança do Ponto de Evacuação:</strong> A força tática deve garantir a segurança da zona de pouso/embarque — HLZ (Helicopter Landing Zone / Zona de Pouso de Helicóptero) — e organizar os feridos para evacuação.</li>
+            <li><strong>Comunicação Mínima Obrigatória:</strong> Comunicar claramente à equipe de evacuação: <strong>Estável ou Instável</strong>, <strong>lesões identificadas</strong> e <strong>tratamentos realizados</strong>.</li>
+            <li><strong>Fixação na Plataforma:</strong> Embarcar e prender os feridos na plataforma conforme políticas da unidade e requisitos de segurança de voo/transporte.</li>
+            <li><strong>Reavaliação Completa:</strong> O pessoal médico da evacuação deve reavaliar integralmente os feridos, todas as lesões e todas as intervenções prévias.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="cat-badge cat-info">Passos 3 e 4 • Via Aérea & Oxigenoterapia</span>
+          <h3>Intubação Endotraqueal e Indicações de Oxigênio</h3>
+          <ul class="clean-list">
+            <li><strong>Via Aérea no TACEVAC (Evacuação Tática):</strong> A <strong>intubação endotraqueal</strong> pode ser considerada no lugar da cricotireoidotomia cirúrgica se houver profissional devidamente treinado.</li>
+            <li><strong>Oxigênio Suplementar (7 Indicações Específicas):</strong> A maioria dos feridos em combate não requer O2, mas a administração traz benefício em:
+              <br>1) Baixa saturação de oxigênio na oximetria de pulso;
+              <br>2) Lesões associadas ao comprometimento da oxigenação;
+              <br>3) Ferido inconsciente;
+              <br>4) Ferido com TCE (Traumatismo Cranioencefálico — manter <strong>SpO2 ≥ 92%</strong>);
+              <br>5) Ferido em choque;
+              <br>6) Ferido em altitude;
+              <br>7) Inalação de fumaça conhecida ou suspeita.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="cat-badge cat-danger">Passo 16 • RCP (Reanimação Cardiopulmonar) na Evacuação Tática</span>
+        <h3>Reanimação Cardiopulmonar Durante o Transporte TACEVAC</h3>
+        <ul class="clean-list">
+          <li><strong>1. Descompressão Bilateral Obrigatória:</strong> Feridos com trauma de torso ou politrauma sem pulso ou respiração durante a evacuação devem receber <strong>NDC (Descompressão por Agulha) bilateral</strong> para descartar pneumotórax hipertensivo.</li>
+          <li><strong>2. Quando Tentar RCP (Reanimação Cardiopulmonar):</strong> A RCP <strong>PODE</strong> ser tentada durante esta fase de cuidado se o ferido <strong>não apresentar ferimentos obviamente fatais</strong> E <strong>estiver chegando a uma instalação com capacidade cirúrgica dentro de um curto período de tempo</strong>.</li>
+          <li><strong>3. Limite Ético e Tático:</strong> A RCP <strong>NÃO</strong> deve ser realizada às custas de comprometer a missão ou negar cuidados salvadores a outros feridos.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="cat-badge cat-success">Microchecagem Formativa • Capítulo 3 (Sem Nota)</span>
+        <h3>Teste Rápido de Decisão no TACEVAC (Evacuação Tática)</h3>
+        <p>Durante transporte aéreo MEDEVAC (Evacuação Médica — tempo estimado de 8 minutos até hospital cirúrgico de campanha), um combatente com ferimento penetrante torácico entra em parada cardiorrespiratória sem outras lesões obviamente fatais. Qual é a sequência correta?</p>
+        <button type="button" class="choice-btn" data-tac-check="a">A) Declarar óbito imediatamente sem intervenções, pois RCP (Reanimação Cardiopulmonar) é proibida em qualquer fase do APH de combate.</button>
+        <button type="button" class="choice-btn" data-tac-check="b">B) Realizar NDC (Descompressão por Agulha) bilateral no tórax para descartar pneumotórax hipertensivo e iniciar RCP, pois não há lesões obviamente fatais e a chegada à capacidade cirúrgica é breve.</button>
+        <button type="button" class="choice-btn" data-tac-check="c">C) Suspender o atendimento de outros feridos críticos para realizar apenas compressões torácicas sem descomprimir o tórax.</button>
+        <div id="tacCheckFeedback" class="sim-status status-attenuated" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- MODO OPERACIONAL CAP 3 -->
+    <div class="mode-view" data-mode-content="operacional" style="display:none;">
+      <div class="aph-quick-box">
+        <strong>Modo Operacional • Fase 3 — TACEVAC (Evacuação Tática):</strong> Avaliador de indicação de Oxigênio Suplementar / RCP em voo e <strong>Checklist Estruturado de Transição e Evacuação (9-Line / MIST)</strong> pronto para copiar ou ditar via rádio.
+      </div>
+
+      <div class="sim-box">
+        <h3>1. Avaliador Rápido de Oxigênio Suplementar e RCP (Reanimação Cardiopulmonar) na Evacuação</h3>
+        <div class="form-group">
+          <label>Selecione as condições presentes no ferido embarcado:</label>
+          <div class="chip-group" id="tacCondChips">
+            <button type="button" class="chip-btn" data-taccond="spo2_baixa">SpO2 (Saturação Oxigênio) &lt; 90%</button>
+            <button type="button" class="chip-btn" data-taccond="tce">TCE (Trauma Craniano) Moderado/Grave (Alvo ≥ 92%)</button>
+            <button type="button" class="chip-btn" data-taccond="choque">Choque Hemorrágico</button>
+            <button type="button" class="chip-btn" data-taccond="inconsciente">Inconsciente</button>
+            <button type="button" class="chip-btn" data-taccond="altitude">Voo em Altitude</button>
+            <button type="button" class="chip-btn" data-taccond="fumaca">Inalação de Fumaça</button>
+            <button type="button" class="chip-btn" data-taccond="pcr_curto">PCR Torso + Cirurgia Breve + Sem Lesão Fatal</button>
+          </div>
+        </div>
+        <div id="tacEvalResult" class="sim-status status-attenuated">
+          Selecione as condições acima para obter a recomendação imediata de evacuação.
+        </div>
+      </div>
+
+      <!-- CHECKLIST DE TRANSIÇÃO E EVACUAÇÃO (9-LINE / MIST ESTRUTURADO) -->
+      <div class="sim-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <h3 style="margin-bottom:0;">2. Checklist de Transição e Evacuação (9-Line MEDEVAC / MIST Estruturado)</h3>
+          <button type="button" class="action-btn sm" id="btnImportDDToMist" title="Puxar automaticamente dados do Cartão DD Form 1380">
+            Importar Dados do DD Form 1380
+          </button>
+        </div>
+
+        <!-- PARTE A: 9-LINE MEDEVAC -->
+        <div class="line-box-card" style="margin-bottom:14px;">
+          <span class="line-box-badge">Bloco A • Solicitação 9-Line MEDEVAC (Evacuação Médica — Linhas 1 a 9)</span>
+          <div class="grid-3" style="margin-top:8px;">
+            <div class="form-group">
+              <label for="nlLine1">Linha 1 — Localização / Coordenadas (MGRS / GPS)</label>
+              <input type="text" id="nlLine1" placeholder="Ex.: 23K PQ 4512 8934 / Ponto Bravo" />
+            </div>
+            <div class="form-group">
+              <label for="nlLine2">Linha 2 — Frequência Rádio & Indicativo</label>
+              <input type="text" id="nlLine2" placeholder="Ex.: 48.50 MHz FM / Indicativo Águia-01" />
+            </div>
+            <div class="form-group">
+              <label for="nlLine3">Linha 3 — Nº de Pacientes por Precedência</label>
+              <input type="text" id="nlLine3" placeholder="Ex.: A (Urgente): 1 | B (Prioritário): 0" />
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:8px;">
+            <div class="form-group">
+              <label for="nlLine4">Linha 4 — Equipamento Especial Necessário</label>
+              <select id="nlLine4">
+                <option value="A — Nenhum equipamento especial">A — Nenhum equipamento especial</option>
+                <option value="B — Guincho (Hoist)">B — Guincho (Hoist)</option>
+                <option value="C — Equipamento de Extração">C — Equipamento de Extração</option>
+                <option value="D — Ventilador Mecânico">D — Ventilador Mecânico</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="nlLine5">Linha 5 — Nº de Pacientes por Tipo (Maca / Ambulante)</label>
+              <input type="text" id="nlLine5" placeholder="Ex.: L (Maca): 1 | A (Ambulante): 0" />
+            </div>
+            <div class="form-group">
+              <label for="nlLine6">Linha 6 — Segurança da Zona de Pouso (HLZ)</label>
+              <select id="nlLine6">
+                <option value="N — Sem tropas inimigas na área">N — Sem tropas inimigas na área</option>
+                <option value="P — Possíveis tropas inimigas (cautela)">P — Possíveis tropas inimigas (cautela)</option>
+                <option value="E — Tropas inimigas na área (aproximação com cautela)">E — Tropas inimigas na área</option>
+                <option value="X — Tropas inimigas na área (escolta armada exigida)">X — Escolta armada exigida</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:8px;">
+            <div class="form-group">
+              <label for="nlLine7">Linha 7 — Método de Marcação da Zona</label>
+              <select id="nlLine7">
+                <option value="A — Painéis de sinalização">A — Painéis de sinalização</option>
+                <option value="B — Sinalizador pirotécnico">B — Sinalizador pirotécnico</option>
+                <option value="C — Granada de fumaça (informar cor)">C — Granada de fumaça</option>
+                <option value="D — Nenhum">D — Nenhum</option>
+                <option value="E — Outro (Luz estroboscópica / IR)">E — Outro (Luz estroboscópica / IV)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="nlLine8">Linha 8 — Nacionalidade e Status do Ferido</label>
+              <select id="nlLine8">
+                <option value="A — Militar Brasileiro / Força Aliada">A — Militar Brasileiro / Força Aliada</option>
+                <option value="B — Civil Brasileiro / Aliado">B — Civil Brasileiro / Aliado</option>
+                <option value="C — Militar Força Oponente">C — Militar Força Oponente</option>
+                <option value="D — Civil Força Oponente">D — Civil Força Oponente</option>
+                <option value="E — Prisioneiro de Guerra / Detido">E — Prisioneiro de Guerra / Detido</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="nlLine9">Linha 9 — Contaminação QBRN (Química, Biológica, Radiológica, Nuclear)</label>
+              <select id="nlLine9">
+                <option value="Nenhuma contaminação QBRN">Nenhuma contaminação QBRN</option>
+                <option value="C — Química">C — Química</option>
+                <option value="B — Biológica">B — Biológica</option>
+                <option value="R — Radiológica">R — Radiológica</option>
+                <option value="N — Nuclear">N — Nuclear</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- PARTE B: MIST ESTRUTURADO & TORNIQUETES -->
+        <div class="grid-2">
+          <div class="line-box-card">
+            <span class="line-box-badge">Bloco B • Status Clínico & M (Mecanismo)</span>
+            <div class="form-group">
+              <label for="mistStatus">Status de Estabilidade (Obrigatório na Transição)</label>
+              <select id="mistStatus">
+                <option value="INSTÁVEL — PRIORIDADE URGENTE">INSTÁVEL — PRIORIDADE URGENTE</option>
+                <option value="ESTÁVEL — MONITORAMENTO CONTÍNUO">ESTÁVEL — MONITORAMENTO CONTÍNUO</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mistMech">M — Mecanismo de Lesão</label>
+              <input type="text" id="mistMech" placeholder="Ex.: Explosão de artefato explosivo / Projétil de alta energia" />
+            </div>
+          </div>
+          <div class="line-box-card">
+            <span class="line-box-badge">I (Lesões) & S (Sinais e Sintomas)</span>
+            <div class="form-group">
+              <label for="mistInj">I — Lesões Identificadas (Anatomia e Gravidade)</label>
+              <input type="text" id="mistInj" placeholder="Ex.: Amputação traumática MIE, trauma torácico D" />
+            </div>
+            <div class="form-group">
+              <label for="mistSigns">S — Sinais e Sintomas Vitais Atuais</label>
+              <input type="text" id="mistSigns" placeholder="Ex.: AVPU (Alerta/Voz/Dor/Inconsciente): V | FC 124 | PAS 96 | SpO2 94%" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="line-box-card">
+            <span class="line-box-badge">Torniquetes Aplicados & Horários Críticos</span>
+            <div class="form-group">
+              <label for="mistTourniquets">Membro, Tipo de Torniquete e Hora Exata</label>
+              <input type="text" id="mistTourniquets" placeholder="Ex.: Torniquete 1: MIE (Pele) às 08:15 — Hemostasia OK" />
+            </div>
+          </div>
+          <div class="line-box-card">
+            <span class="line-box-badge">T — Tratamentos Realizados (MARCH PAWS)</span>
+            <div class="form-group">
+              <label for="mistTreat">Intervenções, Medicações, Fluidos e Horários</label>
+              <input type="text" id="mistTreat" placeholder="Ex.: NDC 5º EIC D 08:22; TXA 2g IV 08:25; 1U Sangue Total + Cálcio 1g" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist de Conferência Antes de Embarcar -->
+        <div class="line-box-card" style="margin-top:12px;">
+          <span class="line-box-badge">Checklist Rápido de Conferência Pré-Embarque</span>
+          <div class="chip-group" id="tacPreBoardChips" style="margin-top:6px;">
+            <button type="button" class="chip-btn" data-preboard="Torniquetes visíveis e horários anotados na pele/cartão">Torniquetes e Horários Marcados</button>
+            <button type="button" class="chip-btn" data-preboard="Cartão DD Form 1380 fixado no ferido">DD Form 1380 Fixado</button>
+            <button type="button" class="chip-btn" data-preboard="Armamento e explosivos recolhidos/desarmados">Armamento Recolhido</button>
+            <button type="button" class="chip-btn" data-preboard="Manta térmica / prevenção de hipotermia conferida">Prevenção Hipotermia OK</button>
+            <button type="button" class="chip-btn" data-preboard="Via aérea e selos de tórax reavaliados antes de mover">Via Aérea e Tórax Rechecados</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+          <button type="button" class="action-btn gold" id="btnGenMistSummary">Gerar e Copiar Cartão 9-Line / MIST para Rádio</button>
+          <button type="button" class="action-btn secondary" id="btnClearMist">Limpar Cartão</button>
+        </div>
+        <div class="form-group" id="mistWrap" style="display:none; margin-top:12px;">
+          <label for="mistText">Cartão Estruturado 9-Line / MIST (Pronto para Rádio ou Mensagem)</label>
+          <textarea id="mistText" rows="13" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       CAPÍTULO 4 • FARMACOLOGIA TÁTICA E MEDICAÇÕES (DIRETRIZES 2026)
+  ======================================================================== -->
+  <section id="tab-cap4" class="panel tab-section" style="display:none;">
+    <div class="module-header-bar">
+      <div>
+        <h2 class="module-title">Capítulo 4 • Farmacologia Tática e Medicações (Diretrizes 2026)</h2>
+        <p class="module-lead">
+          Compêndio completo de todas as medicações das Diretrizes de 01 de Maio de 2026: doses exatas, vias de administração, alvos clínicos, novidades (Suzetrigina e Escetamina) e calculadora por peso.
+        </p>
+      </div>
+      <div class="mode-switch-group" role="tablist">
+        <button type="button" class="mode-switch-btn active" data-mode="educacional" role="tab" aria-selected="true">Educacional</button>
+        <button type="button" class="mode-switch-btn" data-mode="operacional" role="tab" aria-selected="false">Operacional</button>
+      </div>
+    </div>
+
+    <!-- MODO EDUCACIONAL CAP 4 -->
+    <div class="mode-view active-mode" data-mode-content="educacional" style="display:block;">
+      <div class="warn-banner">
+        <h4>Princípios Gerais de Analgesia e Farmacologia em Campo (Seção 11c)</h4>
+        <p style="font-size:0.9rem; color:var(--text);">
+          O objetivo da analgesia no campo de batalha é atingir níveis toleráveis de dor que <strong>preservem a permeabilidade da via aérea, o estímulo respiratório e o nível de consciência</strong>, em vez de buscar eliminação total da dor ou sedação profunda. <strong>Desarme e considere desconectar equipamentos de comunicação</strong> de qualquer ferido que receba Cetamina ou Escetamina. Documente o exame do estado mental pela escala <strong>AVPU (Alert, Verbal, Pain, Unresponsive — Alerta, Verbal, Dor, Inconsciente)</strong> no Cartão DD Form 1380 antes de administrar Cetamina.
+        </p>
+      </div>
+
+      <!-- Barra de Filtro por Categoria Farmacológica -->
+      <div class="filter-bar" id="pharmaFilterBar" role="tablist">
+        <button type="button" class="pill-btn active" data-pcat="all">Todas as Medicações (13)</button>
+        <button type="button" class="pill-btn" data-pcat="cwmp">Analgesia CWMP (Pacote Combate)</button>
+        <button type="button" class="pill-btn" data-pcat="parenteral">Analgesia Dissociativa / Parenteral</button>
+        <button type="button" class="pill-btn" data-pcat="antiemetico">Antieméticos</button>
+        <button type="button" class="pill-btn" data-pcat="antibiotico">Antibióticos</button>
+        <button type="button" class="pill-btn" data-pcat="hemostasia">TXA (Ácido Tranexâmico) & Cálcio</button>
+        <button type="button" class="pill-btn" data-pcat="tce_local">TCE Osmoterapia & Sedação</button>
+      </div>
+
+      <div class="grid-2" id="pharmaCardsGrid"></div>
+    </div>
+
+    <!-- MODO OPERACIONAL CAP 4 -->
+    <div class="mode-view" data-mode-content="operacional" style="display:none;">
+      <div class="aph-quick-box">
+        <strong>Modo Operacional • Farmacologia Tática 2026:</strong> Cálculo automático por peso para Cetamina analgésica/dissociativa e montador rápido de prescrição de campo copiável.
+      </div>
+
+      <!-- Calculadora de Doses por Peso -->
+      <div class="sim-box">
+        <h3>1. Calculadora de Doses Táticas por Peso (Cetamina & Salina Hipertônica)</h3>
+        <div class="grid-2">
+          <div class="line-box-card">
+            <span class="line-box-badge">Peso do Combatente</span>
+            <div class="form-group">
+              <label for="pharmaWeightInput">Peso Estimado (kg)</label>
+              <input type="number" id="pharmaWeightInput" min="40" max="160" value="80" />
+            </div>
+          </div>
+          <div class="line-box-card">
+            <span class="line-box-badge">Condição Clínica do Ferido</span>
+            <div class="form-group">
+              <label for="pharmaScenarioSelect">Perfil de Atendimento</label>
+              <select id="pharmaScenarioSelect">
+                <option value="stay_fight">Capaz de permanecer em combate — CWMP (Pacote Oral)</option>
+                <option value="non_combat" selected>Incapaz de combater (Dor moderada/grave)</option>
+                <option value="sedation">Procedimento invasivo / Dissociação (Provedor Avançado)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="metric-highlight-grid">
+          <div class="metric-tile">
+            <div class="metric-tile-label">Cetamina Analgesia IV/IO (0,2–0,3 mg/kg)</div>
+            <div class="metric-tile-value" id="pharmaKetIvTile">16.0 – 24.0 mg</div>
+            <div class="metric-tile-sub">Ou dose fixa padrão: 25 mg IV/IO lento em 1 min</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">Cetamina Sedação IV/IO (1–2 mg/kg)</div>
+            <div class="metric-tile-value" id="pharmaSedIvTile">80 – 160 mg</div>
+            <div class="metric-tile-sub">Infusão lenta IV/IO (apenas Provedores habilitados)</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-tile-label">Cetamina Sedação IM (2–3 mg/kg)</div>
+            <div class="metric-tile-value" id="pharmaSedImTile">160 – 240 mg</div>
+            <div class="metric-tile-sub">Ou dose fixa padrão: 300 mg IM (Intramuscular)</div>
+          </div>
+        </div>
+        <div id="pharmaGuidanceBanner" class="sim-status status-attenuated"></div>
+      </div>
+
+      <!-- Montador Rápido de Prescrição em Campo -->
+      <div class="sim-box">
+        <h3>2. Seletor Rápido de Administração em Campo (Copiar para Prontuário / DD Form 1380)</h3>
+        <div class="chip-group" id="pharmaQuickSelectChips">
+          <button type="button" class="chip-btn" data-rx="CWMP (Pacote Oral): Paracetamol 1000-1300mg VO + Meloxicam 15mg VO + Suzetrigina 100mg VO">CWMP Completo (2026)</button>
+          <button type="button" class="chip-btn" data-rx="Cetamina 100 mg IM (Intramuscular — repetir a cada 30 min s/n)">Cetamina 100 mg IM</button>
+          <button type="button" class="chip-btn" data-rx="Cetamina 50 mg IN (Intranasal) [100mg/mL] (a cada 30 min s/n)">Cetamina 50 mg IN</button>
+          <button type="button" class="chip-btn" data-rx="Cetamina 25 mg IV/IO (Intravenoso/Intraósseo) lento 1 min (a cada 30 min s/n)">Cetamina 25 mg IV/IO</button>
+          <button type="button" class="chip-btn" data-rx="Escetamina 14 mg IN (Intranasal) dose única (a cada 30 min s/n)">Escetamina 14 mg IN</button>
+          <button type="button" class="chip-btn" data-rx="Escetamina 28 mg IN (Intranasal) dose única (a cada 30 min s/n)">Escetamina 28 mg IN</button>
+          <button type="button" class="chip-btn" data-rx="Ondansetrona 4 mg ODT (Orodispersível) / IV / IO / IM (a cada 8h s/n)">Ondansetrona 4 mg</button>
+          <button type="button" class="chip-btn" data-rx="Cefadroxila 1 g VO (Via Oral) 1x/dia">Cefadroxila 1 g VO</button>
+          <button type="button" class="chip-btn" data-rx="Ceftriaxona 2 g IV/IO/IM 1x/dia">Ceftriaxona 2 g IV/IO/IM</button>
+          <button type="button" class="chip-btn" data-rx="TXA (Ácido Tranexâmico) 2 g IV/IO lento (< 3h pós-lesão)">TXA 2 g IV/IO</button>
+          <button type="button" class="chip-btn" data-rx="Cálcio 1 g IV/IO (30mL Gluconato 10% ou 10mL Cloreto 10%) após 1º hemoderivado">Cálcio 1 g IV/IO</button>
+          <button type="button" class="chip-btn" data-rx="Solução Salina Hipertônica 250 mL a 3% (ou 30 mL a 23,4%) IV/IO >= 10 min">Salina Hipertônica (TCE)</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
+          <button type="button" class="action-btn" id="btnGenPharmaRx">Gerar e Copiar Prescrição</button>
+          <button type="button" class="action-btn secondary" id="btnClearPharmaRx">Limpar Seleção</button>
+        </div>
+        <div class="form-group" id="pharmaRxWrap" style="display:none; margin-top:12px;">
+          <label for="pharmaRxText">Resumo Farmacológico Formatado</label>
+          <textarea id="pharmaRxText" rows="6" readonly></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       ABA 5 • DD FORM 1380 — CARTÃO DIGITAL DE ATENDIMENTO AO FERIDO
+  ======================================================================== -->
+  <section id="tab-dd1380" class="panel tab-section" style="display:none;">
+    <div class="dd1380-banner">
+      <div>
+        <span class="version-pill" style="margin-bottom:6px;">DOCUMENTAÇÃO OBRIGATÓRIA • SEÇÕES 19 & 20</span>
+        <h2 class="module-title" style="margin-bottom:2px;">DD Form 1380 • Cartão Digital de Atendimento ao Ferido em Combate</h2>
+        <p class="module-lead">Preenchimento tático rápido com salvamento automático no navegador, carimbo de horário em 1 toque, exportação em Texto Estruturado (Rádio/Mensagem), arquivo de rascunho (.json) e impressão limpa em papel.</p>
+      </div>
+      <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="action-btn gold" id="btnGenerateDD1380">Exportar Texto (Rádio/Msg)</button>
+        <button type="button" class="action-btn" id="btnExportJsonDD1380">Salvar Rascunho (.json)</button>
+        <button type="button" class="action-btn secondary" id="btnImportJsonTrigger">Carregar Rascunho (.json)</button>
+        <input type="file" id="dd1380JsonFileInput" accept=".json,application/json" style="display:none;" />
+        <button type="button" class="action-btn secondary" onclick="window.print()">Imprimir Limpo</button>
+        <button type="button" class="action-btn danger" id="btnResetDD1380">Novo Cartão</button>
+      </div>
+    </div>
+
+    <!-- BLOCO 1: IDENTIFICAÇÃO E EVACUAÇÃO -->
+    <div class="dd1380-card-box">
+      <div class="dd1380-box-header">
+        <span class="dd1380-box-title"><span class="num-badge">1</span> Identificação do Combatente, Data/Hora e Prioridade de Evacuação</span>
+      </div>
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="ddName">Nome Completo / Indicativo</label>
+          <input type="text" id="ddName" placeholder="Ex.: Sgt Silva / Alfa-01" />
+        </div>
+        <div class="form-group">
+          <label for="ddIdNum">Nº Identificação / Plaqueta de Identificação / CPF</label>
+          <input type="text" id="ddIdNum" placeholder="Ex.: 000.000.000-00" />
+        </div>
+        <div class="form-group">
+          <label for="ddUnit">Unidade / Pelotão / Fração</label>
+          <input type="text" id="ddUnit" placeholder="Ex.: 1º Pel Fuz / Op Esp" />
+        </div>
+      </div>
+      <div class="grid-4" style="margin-top:8px;">
+        <div class="form-group">
+          <label for="ddDate">Data do Evento</label>
+          <input type="date" id="ddDate" />
+        </div>
+        <div class="form-group">
+          <label for="ddTime">Hora da Lesão / Atendimento</label>
+          <div class="time-tap-box">
+            <input type="time" id="ddTime" />
+            <button type="button" class="btn-now" data-now-target="ddTime">AGORA</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ddBloodType">Tipagem Sanguínea</label>
+          <select id="ddBloodType">
+            <option value="Desconhecido">Desconhecido</option>
+            <option value="O Negativo (O-)">O Negativo (O-)</option>
+            <option value="O Positivo (O+)">O Positivo (O+)</option>
+            <option value="A Positivo (A+)">A Positivo (A+)</option>
+            <option value="A Negativo (A-)">A Negativo (A-)</option>
+            <option value="B Positivo (B+)">B Positivo (B+)</option>
+            <option value="B Negativo (B-)">B Negativo (B-)</option>
+            <option value="AB Positivo (AB+)">AB Positivo (AB+)</option>
+            <option value="AB Negativo (AB-)">AB Negativo (AB-)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ddAllergies">Alergias Conhecidas</label>
+          <input type="text" id="ddAllergies" value="NKA (Nenhuma Alergia Conhecida)" />
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:8px;">
+        <label>Prioridade de Evacuação — TACEVAC (Evacuação Tática):</label>
+        <div class="chip-group" id="ddEvacPrioChips">
+          <button type="button" class="chip-btn selected-red" data-dd-single="evacPrio" data-val="URGENTE (Categoria A — Até 1 hora)">URGENTE (Cat A — Até 1h)</button>
+          <button type="button" class="chip-btn" data-dd-single="evacPrio" data-val="URGENTE CIRÚRGICO (Categoria A)">URGENTE CIRÚRGICO</button>
+          <button type="button" class="chip-btn" data-dd-single="evacPrio" data-val="PRIORITÁRIO (Categoria B — Até 4 horas)">PRIORITÁRIO (Cat B — Até 4h)</button>
+          <button type="button" class="chip-btn" data-dd-single="evacPrio" data-val="ROTINA (Categoria C — Até 24 horas)">ROTINA (Cat C — Até 24h)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO 2: MECANISMO DE LESÃO E MAPA DE LESÕES -->
+    <div class="dd1380-card-box">
+      <div class="dd1380-box-header">
+        <span class="dd1380-box-title"><span class="num-badge">2</span> Mecanismo de Lesão e Localização Anatômica</span>
+      </div>
+      <div class="form-group">
+        <label>Mecanismo(s) de Trauma (Toque para selecionar):</label>
+        <div class="chip-group" id="ddMechChips">
+          <button type="button" class="chip-btn" data-dd-multi="mech" data-val="PAF (Projétil de Arma de Fogo)">PAF (Arma de Fogo)</button>
+          <button type="button" class="chip-btn" data-dd-multi="mech" data-val="Explosão / IED (Artefato Explosivo Improvisado) / Granada">Explosão / IED</button>
+          <button type="button" class="chip-btn" data-dd-multi="mech" data-val="Estilhaço / Fragmentação">Estilhaço</button>
+          <button type="button" class="chip-btn" data-dd-multi="mech" data-val="Queimadura Térmica">Queimadura</button>
+          <button type="button" class="chip-btn" data-dd-multi="mech" data-val="Trauma Contuso / Queda / Acidente de Viatura">Trauma Contuso / Viatura</button>
+          <button type="button" class="chip-btn" data-dd-multi="mech" data-val="Arma Branca / Laceração">Arma Branca</button>
+          <button type="button" class="chip-btn" data-dd-multi="mech" data-val="QBRN (Químico, Biológico, Radiológico, Nuclear) / Inalação">QBRN / Inalação</button>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label>Regiões Anatômicas Atingidas (Mapa Corporal Rápido):</label>
+        <div class="chip-group" id="ddBodyChips">
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="Cabeça / Crânio">Cabeça / Crânio</button>
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="Face / Olho">Face / Olho</button>
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="Pescoço">Pescoço</button>
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="Tórax Anterior">Tórax Anterior</button>
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="Tórax Posterior / Dorso">Tórax Posterior</button>
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="Abdome">Abdome</button>
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="Pelve / Região Inguinal">Pelve / Virilha</button>
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="MSD (Membro Superior Direito)">MSD (Membro Sup. Dir.)</button>
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="MSE (Membro Superior Esquerdo)">MSE (Membro Sup. Esq.)</button>
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="MID (Membro Inferior Direito)">MID (Membro Inf. Dir.)</button>
+          <button type="button" class="chip-btn" data-dd-multi="body" data-val="MIE (Membro Inferior Esquerdo)">MIE (Membro Inf. Esq.)</button>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label for="ddInjuryDesc">Descrição Detalhada das Lesões / % SCQ (Superfície Corporal Queimada)</label>
+        <input type="text" id="ddInjuryDesc" placeholder="Ex.: Orifício de entrada terço médio coxa D com sangramento arterial; escoriações torácicas" />
+      </div>
+    </div>
+
+    <!-- BLOCO 3: SINAIS VITAIS SERIADOS -->
+    <div class="dd1380-card-box">
+      <div class="dd1380-box-header">
+        <span class="dd1380-box-title"><span class="num-badge">3</span> Sinais Vitais Seriados e Avaliação Neurológica — AVPU (Alerta, Verbal, Dor, Inconsciente)</span>
+        <button type="button" class="btn-now" id="btnStampVitalsNow">Preencher Hora Atual nas 2 Colunas</button>
+      </div>
+      <div class="table-wrap">
+        <table style="min-width:680px;">
+          <thead>
+            <tr>
+              <th style="width:28%;">Parâmetro Clínico</th>
+              <th style="width:36%;">Avaliação Inicial (T1)</th>
+              <th style="width:36%;">Reavaliação (T2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Horário</strong></td>
+              <td><div class="time-tap-box"><input type="time" id="vTime1" /><button type="button" class="btn-now" data-now-target="vTime1">AGORA</button></div></td>
+              <td><div class="time-tap-box"><input type="time" id="vTime2" /><button type="button" class="btn-now" data-now-target="vTime2">AGORA</button></div></td>
+            </tr>
+            <tr>
+              <td><strong>AVPU (Alert, Verbal, Pain, Unresponsive — Alerta, Verbal, Dor, Inconsciente)</strong></td>
+              <td>
+                <select id="vAvpu1">
+                  <option value="A — Alerta">A — Alerta</option>
+                  <option value="V — Responde à Voz (Verbal)">V — Responde à Voz (Verbal)</option>
+                  <option value="P — Responde à Dor (Pain)">P — Responde à Dor (Pain)</option>
+                  <option value="U — Inconsciente (Unresponsive)">U — Inconsciente (Unresponsive)</option>
+                </select>
+              </td>
+              <td>
+                <select id="vAvpu2">
+                  <option value="A — Alerta">A — Alerta</option>
+                  <option value="V — Responde à Voz (Verbal)">V — Responde à Voz (Verbal)</option>
+                  <option value="P — Responde à Dor (Pain)">P — Responde à Dor (Pain)</option>
+                  <option value="U — Inconsciente (Unresponsive)">U — Inconsciente (Unresponsive)</option>
+                </select>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Pulso — FC (Frequência Cardíaca / Qualidade Radial)</strong></td>
+              <td><input type="text" id="vPulse1" placeholder="Ex.: 128 bpm / Radial fraco" /></td>
+              <td><input type="text" id="vPulse2" placeholder="Ex.: 104 bpm / Radial cheio" /></td>
+            </tr>
+            <tr>
+              <td><strong>Respiração — FR (Frequência Respiratória / Padrão)</strong></td>
+              <td><input type="text" id="vResp1" placeholder="Ex.: 28 irpm / Dispneia" /></td>
+              <td><input type="text" id="vResp2" placeholder="Ex.: 18 irpm / Regular" /></td>
+            </tr>
+            <tr>
+              <td><strong>Pressão Arterial — PAS/PAD (Sistólica / Diastólica)</strong></td>
+              <td><input type="text" id="vBp1" placeholder="Ex.: 88/54 mmHg" /></td>
+              <td><input type="text" id="vBp2" placeholder="Ex.: 106/68 mmHg" /></td>
+            </tr>
+            <tr>
+              <td><strong>SpO2 (Saturação O2 %) / EtCO2 (CO2 Expirado mmHg)</strong></td>
+              <td><input type="text" id="vO21" placeholder="Ex.: SpO2 87% | EtCO2 --" /></td>
+              <td><input type="text" id="vO22" placeholder="Ex.: SpO2 96% | EtCO2 38" /></td>
+            </tr>
+            <tr>
+              <td><strong>Escala de Dor (0 a 10)</strong></td>
+              <td><input type="text" id="vPain1" placeholder="Ex.: 9/10" /></td>
+              <td><input type="text" id="vPain2" placeholder="Ex.: 3/10 (Nistagmo leve)" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BLOCO 4: TRATAMENTOS REALIZADOS (MARCH PAWS & TORNIQUETES) -->
+    <div class="dd1380-card-box">
+      <div class="dd1380-box-header">
+        <span class="dd1380-box-title"><span class="num-badge">4</span> Tratamentos Realizados (Torniquetes, Via Aérea, Tórax, Circulação)</span>
+      </div>
+
+      <!-- Registro de Torniquetes -->
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="line-box-card">
+          <span class="line-box-badge">Torniquete 01 (Local & Horários)</span>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="ddTq1Loc">Membro / Tipo</label>
+              <input type="text" id="ddTq1Loc" placeholder="Ex.: MID (CAT Gen7 - Pele)" />
+            </div>
+            <div class="form-group">
+              <label for="ddTq1Time">Hora Aplicação</label>
+              <div class="time-tap-box">
+                <input type="time" id="ddTq1Time" />
+                <button type="button" class="btn-now" data-now-target="ddTq1Time">AGORA</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:6px;">
+            <label for="ddTq1Conv">Reaplicação / Conversão / Remoção (Hora)</label>
+            <input type="text" id="ddTq1Conv" placeholder="Ex.: Reposicionado pele 08:25 | Mantido" />
+          </div>
+        </div>
+
+        <div class="line-box-card">
+          <span class="line-box-badge">Torniquete 02 / Juncional / Hemostático</span>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="ddTq2Loc">Dispositivo / Local</label>
+              <input type="text" id="ddTq2Loc" placeholder="Ex.: Combat Gauze virilha E / iTClamp" />
+            </div>
+            <div class="form-group">
+              <label for="ddTq2Time">Hora Aplicação</label>
+              <div class="time-tap-box">
+                <input type="time" id="ddTq2Time" />
+                <button type="button" class="btn-now" data-now-target="ddTq2Time">AGORA</button>
+              </div>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:6px;">
+            <label for="ddTq2Conv">Status Hemostasia</label>
+            <input type="text" id="ddTq2Conv" placeholder="Ex.: Sangramento cessado após 3 min pressão" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Chips Rápidos de Procedimentos MARCH PAWS -->
+      <div class="form-group">
+        <label>Procedimentos Executados (Toque para marcar no Cartão DD Form 1380):</label>
+        <div class="chip-group" id="ddProcChips">
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Curativo Compressivo">Curativo Compressivo</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Combat Gauze (Gaze Hemostática)">Combat Gauze (Gaze Hemostática)</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="XStat (Mini-esponjas Hemostáticas)">XStat</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="iTClamp (Grampo de Aproximação)">iTClamp</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Posição de Recuperação">Posição Recuperação</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="NPA (Cânula Nasofaríngea)">NPA (Cânula Nasofaríngea)</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Cricotireoidotomia Cirúrgica + EtCO2">Cricotireoidotomia</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Selo de Tórax Valvulado">Selo de Tórax</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="NDC (Descompressão por Agulha 14G/10G)">NDC (Descompressão Agulha)</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Cinta Pélvica">Cinta Pélvica</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Acesso IV (Intravenoso) 18G">Acesso IV 18G</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Acesso IO (Intraósseo)">Acesso IO (Intraósseo)</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Prevenção de Hipotermia — HPMK (Kit Térmico)">Prevenção Hipotermia (HPMK)</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Escudo Ocular Rígido">Escudo Ocular</button>
+          <button type="button" class="chip-btn" data-dd-multi="proc" data-val="Imobilização de Fratura / Tala">Imobilização Fratura</button>
+        </div>
+      </div>
+
+      <!-- Fluidos / Sangue -->
+      <div class="grid-3" style="margin-top:12px;">
+        <div class="form-group">
+          <label for="ddFluidType">Hemoderivado / Fluido Administrado</label>
+          <select id="ddFluidType">
+            <option value="Nenhum fluido IV administrado">Nenhum fluido IV</option>
+            <option value="Sangue Total O Baixo Título Refrigerado">Sangue Total O Refrigerado</option>
+            <option value="Sangue Total O Baixo Título Fresco">Sangue Total O Fresco</option>
+            <option value="Plasma : Hemácias : Plaquetas (1:1:1)">Componentes 1:1:1</option>
+            <option value="Plasma : Hemácias (1:1)">Componentes 1:1</option>
+            <option value="Plasma Isolado / Hemácias Isoladas">Plasma ou Hemácias Isoladas</option>
+            <option value="Solução Salina Hipertônica (3% / 5% / 23,4%)">Salina Hipertônica (TCE)</option>
+            <option value="Ringer Lactato / SF 0,9% (Queimadura)">Ringer Lactato / SF 0,9%</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ddFluidVol">Volume / Unidades</label>
+          <input type="text" id="ddFluidVol" placeholder="Ex.: 1 Unidade (500 mL) aquecido 38°C" />
+        </div>
+        <div class="form-group">
+          <label for="ddFluidTime">Hora Início Transfusão/Infusão</label>
+          <div class="time-tap-box">
+            <input type="time" id="ddFluidTime" />
+            <button type="button" class="btn-now" data-now-target="ddFluidTime">AGORA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCO 5: MEDICAÇÕES ADMINISTRADAS (DIRETRIZES 2026) -->
+    <div class="dd1380-card-box">
+      <div class="dd1380-box-header">
+        <span class="dd1380-box-title"><span class="num-badge">5</span> Medicações Administradas (Analgesia, Antibióticos, TXA — Ácido Tranexâmico, Cálcio)</span>
+      </div>
+      <div class="form-group">
+        <label>Seleção Rápida de Fármacos Administrados:</label>
+        <div class="chip-group" id="ddMedChips">
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="CWMP (Paracetamol + Meloxicam + Suzetrigina 100mg VO)">CWMP 2026 (c/ Suzetrigina)</button>
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="Cetamina 100 mg IM (Intramuscular)">Cetamina 100 mg IM</button>
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="Cetamina 50 mg IN (Intranasal)">Cetamina 50 mg IN</button>
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="Cetamina 25 mg IV/IO (Intravenoso/Intraósseo)">Cetamina 25 mg IV/IO</button>
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="Escetamina 14 mg IN (Intranasal)">Escetamina 14 mg IN</button>
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="Escetamina 28 mg IN (Intranasal)">Escetamina 28 mg IN</button>
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="Ondansetrona 4 mg">Ondansetrona 4 mg</button>
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="TXA (Ácido Tranexâmico) 2 g IV/IO (< 3h)">TXA 2 g IV/IO</button>
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="Cálcio 1 g IV/IO (pós-hemoderivado)">Cálcio 1 g IV/IO</button>
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="Cefadroxila 1 g VO (Via Oral)">Cefadroxila 1 g VO</button>
+          <button type="button" class="chip-btn" data-dd-multi="meds" data-val="Ceftriaxona 2 g IV/IO/IM">Ceftriaxona 2 g IV/IO/IM</button>
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:10px;">
+        <label for="ddMedDetails">Detalhamento de Doses, Vias e Horários</label>
+        <input type="text" id="ddMedDetails" placeholder="Ex.: TXA 2g IV às 08:25; Cetamina 50mg IN às 08:30 (AVPU pré: A; combatente desarmado)" />
+      </div>
+    </div>
+
+    <!-- BLOCO 6: NOTAS CLÍNICAS, SOCORRISTA E ASSINATURA DIGITAL -->
+    <div class="dd1380-card-box">
+      <div class="dd1380-box-header">
+        <span class="dd1380-box-title"><span class="num-badge">6</span> Observações Gerais, Identificação do Socorrista e Assinatura</span>
+      </div>
+      <div class="form-group">
+        <label for="ddNotes">Notas Clínicas e Evolução para o Próximo Escalão</label>
+        <textarea id="ddNotes" rows="2" placeholder="Registre evolução neurológica, resposta à transfusão, status de armamento recolhido..."></textarea>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <div class="form-group">
+            <label for="ddMedicName">Nome / Posto-Grad / Qualificação do Socorrista</label>
+            <input type="text" id="ddMedicName" placeholder="Ex.: 2º Sgt Enf Mendes — APH Combate" />
+          </div>
+          <div class="form-group">
+            <label for="ddMedicUnit">Organização Militar / Equipe</label>
+            <input type="text" id="ddMedicUnit" placeholder="Ex.: Pelotão de Saúde / Equipe APH Tático" />
+          </div>
+        </div>
+        <div>
+          <label>Rubrica / Assinatura Digital do Operador (Toque ou Mouse)</label>
+          <div class="sig-pad-wrap">
+            <canvas id="dd1380-sig-canvas"></canvas>
+            <button type="button" class="sig-clear-btn no-print" id="btnClearSig">Limpar Assinatura</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exportação em Texto Estruturado, JSON e Impressão Limpa -->
+      <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:14px;">
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="action-btn gold" id="btnBuildDD1380Bottom">Gerar e Copiar Texto Estruturado (Rádio / Mensagem)</button>
+          <button type="button" class="action-btn" id="btnExportJsonDD1380Bottom">Salvar Rascunho em Arquivo (.json)</button>
+          <button type="button" class="action-btn secondary" id="btnImportJsonTriggerBottom">Carregar Rascunho (.json)</button>
+          <button type="button" class="action-btn secondary" onclick="window.print()">Visualização de Impressão Limpa</button>
+        </div>
+        <div id="dd1380OutputWrap" style="display:none; margin-top:12px;">
+          <label for="dd1380FinalText">Espelho Oficial do Cartão de Atendimento ao Ferido (DD Form 1380)</label>
+          <pre id="dd1380FinalText" class="output-preview"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BOTÃO FLUTUANTE VOLTAR AO TOPO & TOAST -->
+<button type="button" id="btnBackToTop" class="back-to-top-btn" title="Voltar ao topo" aria-label="Voltar ao topo">&#8593;</button>
+<div id="toast" class="toast"></div>
+
+<script>
+// ============================================================================
+// CHAVES DE PERSISTÊNCIA LOCAL (localStorage) E ESTADO GLOBAL
+// ============================================================================
+const STORAGE_KEY_DD1380 = 'guia_aph_combate_dd1380_v2026';
+const STORAGE_KEY_TOOLS  = 'guia_aph_combate_tools_v2026';
+
+let currentTab = 'cap1';
+let currentMode = 'educacional';
+let focusTimer = null;
+
+// Cronômetro CUF (persistido por timestamp de início)
+let cufTqInterval = null;
+let cufTqStart = null;
+
+// Dados Operacionais Capítulo 1 (CUF — Cuidados Sob Fogo)
+const CUF_SCENARIOS = {
+  fogo_ativo: {
+    tactical: '1) Retornar fogo e obter superioridade de fogo; 2) Manter o ferido engajado se apto; 3) Orientar autoajuda e movimentação para abrigo ou arrastar quando taticamente viável.',
+    medical: 'Aplicar torniquete homologado SOBRE O UNIFORME, claramente proximal ao sangramento ou "High and Tight" (alto e apertado) na raiz do membro. Postergar via aérea e exames detalhados para a fase TFC (Cuidados Táticos em Campo).'
+  },
+  veiculo_chamas: {
+    tactical: 'Extrair imediatamente o combatente do veículo ou edificação em chamas para local de segurança relativa fora do raio de explosão secundária.',
+    medical: 'Interromper imediatamente o processo ativo de queimadura (rolar, abafar chamas). Se houver hemorragia exsanguinante de membro, aplicar torniquete sobre o uniforme assim que em abrigo.'
+  },
+  inconsciente_fogo: {
+    tactical: 'Suprimir a ameaça e arrastar/extrair o ferido inconsciente para cobertura segura antes de iniciar manipulação de vias aéreas.',
+    medical: 'Controlar apenas hemorragia maciça visível de extremidade com torniquete sobre o uniforme. Assim que alcançar cobertura (TFC — Cuidados Táticos em Campo), posicionar em decúbito lateral de recuperação.'
+  }
+};
+
+// Banco Completo de Farmacologia Tática 01 Maio 2026 (Capítulo 4)
+const PHARMA_DATABASE = [
+  {
+    id: 'acetaminofeno',
+    cat: 'cwmp',
+    badge: 'CWMP (Pacote Oral) • Analgesia Combate',
+    badgeClass: 'cat-success',
+    name: 'Acetaminofeno (Paracetamol)',
+    indication: 'Analgesia em combatente capaz de permanecer na luta / missão-capaz (parte do CWMP — Combat Wound Medication Pack / Pacote de Medicação para Ferimentos em Combate).',
+    dose: '1000 mg a 1300 mg VO (Via Oral) a cada 8 horas (ex.: dois comprimidos de liberação prolongada de 650 mg).',
+    endpoint: 'Alívio tolerável da dor mantendo plena capacidade cognitiva e operacional.',
+    alerts: 'Não exceder dose máxima diária de 4000 mg/24h. Não causa depressão respiratória nem alteração plaquetária.'
+  },
+  {
+    id: 'meloxicam',
+    cat: 'cwmp',
+    badge: 'CWMP (Pacote Oral) • Anti-inflamatório',
+    badgeClass: 'cat-success',
+    name: 'Meloxicam',
+    indication: 'Analgesia e controle inflamatório em combatente capaz de permanecer na luta / missão-capaz (parte do CWMP — Pacote de Medicação para Ferimentos em Combate).',
+    dose: '15 mg VO (Via Oral) uma vez ao dia.',
+    endpoint: 'Analgesia adjuvante sem sedação.',
+    alerts: 'Inibidor seletivo COX-2 (Ciclo-oxigenase-2) preferencial no APH de combate por não interferir na agregação plaquetária (ao contrário de AAS/ibuprofeno).'
+  },
+  {
+    id: 'suzetrigina',
+    cat: 'cwmp',
+    badge: 'NOVIDADE 2026 • CWMP (Pacote Oral)',
+    badgeClass: 'cat-new2026',
+    name: 'Suzetrigina (Inibidor Seletivo de Canais de Sódio NaV1.8)',
+    indication: 'Novo componente oral não-opioide do CWMP (Pacote de Medicação para Ferimentos em Combate) na atualização de 01 de Maio de 2026 para feridos missão-capazes.',
+    dose: '100 mg VO (Via Oral) dose inicial única (2 comprimidos de 50 mg), seguida de 50 mg VO a cada 12 horas.',
+    endpoint: 'Controle eficaz da dor aguda sem sedação, sem euforia e sem depressão respiratória.',
+    alerts: 'Atualização oficial 01 Mai 2026. Pode ser associado ao Acetaminofeno e Meloxicam no CWMP.'
+  },
+  {
+    id: 'cetamina_analgesia',
+    cat: 'parenteral',
+    badge: 'Analgesia Não Missão-Capaz',
+    badgeClass: 'cat-gold',
+    name: 'Cetamina (Dose Analgésica)',
+    indication: 'Dor moderada a grave em ferido incapaz de permanecer em combate (além do pacote oral CWMP).',
+    dose: '100 mg IM (Intramuscular) | OU 50 mg IN (Intranasal — usar concentração alta de 100 mg/mL para minimizar volume) | OU 25 mg (0,2–0,3 mg/kg) IV/IO (Intravenoso/Intraósseo) lento em 1 minuto. Repetir a cada 30 min s/n.',
+    endpoint: 'Redução da dor ou desenvolvimento de nistagmo (movimento rítmico involuntário ocular).',
+    alerts: 'DESARMAR o combatente e desconectar rádios antes/após administrar. Registrar AVPU (Alerta, Verbal, Dor, Inconsciente) antes. NÃO associar benzodiazepínicos. Se hipoventilar, posicionar em "sniffing position" (posição de farejar) ou ventilar.'
+  },
+  {
+    id: 'escetamina',
+    cat: 'parenteral',
+    badge: 'NOVIDADE 2026 • Analgesia Intranasal',
+    badgeClass: 'cat-new2026',
+    name: 'Escetamina (S-Cetamina Intranasal)',
+    indication: 'Nova opção intranasal incorporada nas Diretrizes de 01 de Maio de 2026 para dor moderada a grave em ferido não missão-capaz.',
+    dose: '14 mg ou 28 mg IN (Intranasal) × 1. Repetir a cada 30 minutos conforme necessidade (prn — pro re nata / se necessário).',
+    endpoint: 'Redução da dor ou aparecimento de nistagmo.',
+    alerts: 'Atualização oficial 01 Mai 2026. Desarmar o combatente e desconectar comunicações. Coadministração de benzodiazepínicos NÃO é recomendada.'
+  },
+  {
+    id: 'cetamina_sedacao',
+    cat: 'tce_local',
+    badge: 'Sedação Dissociativa (Provedores)',
+    badgeClass: 'cat-danger',
+    name: 'Cetamina (Sedação Dissociativa) + Midazolam de Resgate',
+    indication: 'Lesões graves que exijam dissociação para segurança do ferido/missão ou procedimentos invasivos (exclusivo para socorristas avançados/provedores preparados para assegurar via aérea).',
+    dose: 'Cetamina 1–2 mg/kg IV/IO lento inicial OU 300 mg IM (ou 2–3 mg/kg IM). Se fenômeno de emergência (agitação dissociativa): Midazolam 0,5–2 mg IV/IO.',
+    endpoint: 'Anestesia dissociativa procedural.',
+    alerts: 'Não usar benzodiazepínicos rotineiramente na analgesia; Midazolam 0,5–2 mg IV/IO restrito a fenômeno de emergência pós-dissociação. Monitorar via aérea continuamente.'
+  },
+  {
+    id: 'ondansetrona',
+    cat: 'antiemetico',
+    badge: 'Antiemético',
+    badgeClass: 'cat-info',
+    name: 'Ondansetrona',
+    indication: 'Prevenção e tratamento de náuseas e vômitos no trauma ou associados à analgesia.',
+    dose: '4 mg ODT (Orally Disintegrating Tablet — Comprimido Orodispersível) / IV / IO / IM a cada 8 horas conforme necessidade.',
+    endpoint: 'Controle de náuseas e vômitos sem sedação significativa.',
+    alerts: 'Pode ser administrada por múltiplas vias (comprimido orodispersível não exige água).'
+  },
+  {
+    id: 'cefadroxila',
+    cat: 'antibiotico',
+    badge: 'Antibiótico VO • 1ª Escolha',
+    badgeClass: 'cat-success',
+    name: 'Cefadroxila',
+    indication: 'Profilaxia antibiótica recomendada para TODAS as feridas abertas de combate e procedimentos invasivos quando o ferido consegue ingerir medicação oral.',
+    dose: '1 grama (1000 mg) VO (Via Oral) uma vez ao dia.',
+    endpoint: 'Cobertura antimicrobiana precoce contra flora cutânea e ambiental.',
+    alerts: 'Verificar alergia grave a betalactâmicos. Se incapaz de tomar VO (choque, inconsciência), usar Ceftriaxona.'
+  },
+  {
+    id: 'cefalexina',
+    cat: 'antibiotico',
+    badge: 'Antibiótico VO • Alternativa',
+    badgeClass: 'cat-success',
+    name: 'Cefalexina',
+    indication: 'Alternativa oral para profilaxia antibiótica em feridas abertas de combate quando Cefadroxila não estiver disponível.',
+    dose: '500 mg VO (Via Oral) a cada 6 horas.',
+    endpoint: 'Cobertura antimicrobiana contínua.',
+    alerts: 'Exige intervalo mais curto (6/6h) em comparação à Cefadroxila (24/24h).'
+  },
+  {
+    id: 'ceftriaxona',
+    cat: 'antibiotico',
+    badge: 'Antibiótico Parenteral & Olho',
+    badgeClass: 'cat-gold',
+    name: 'Ceftriaxona',
+    indication: 'Feridas abertas/procedimentos invasivos em ferido incapaz de tomar medicação VO (choque, inconsciência) OU em qualquer trauma ocular penetrante suspeito/confirmado.',
+    dose: '2 gramas IV (Intravenoso) / IO (Intraósseo) / IM (Intramuscular) uma vez ao dia (o mais rápido possível).',
+    endpoint: 'Cobertura sistêmica e ocular de amplo espectro em dose única diária.',
+    alerts: 'No trauma ocular penetrante, administrar o quanto antes junto com escudo ocular rígido (sem tampão compressivo).'
+  },
+  {
+    id: 'txa',
+    cat: 'hemostasia',
+    badge: 'Antifibrinolítico Crítico',
+    badgeClass: 'cat-danger',
+    name: 'TXA — Ácido Tranexâmico (Tranexamic Acid)',
+    indication: 'Provável necessidade de transfusão sanguínea (choque hemorrágico, ≥ 1 amputação maior, trauma penetrante de torso, sangramento grave) OU sinais de TCE (Traumatismo Cranioencefálico) significativo / alteração mental por explosão ou trauma contuso.',
+    dose: '2 gramas via IV (Intravenosa) ou IO (Intraóssea) lento o mais rápido possível, mas NUNCA mais de 3 horas após a lesão.',
+    endpoint: 'Estabilização do coágulo e redução da mortalidade por hemorragia/TCE.',
+    alerts: 'JANELA INVIOLÁVEL: Não administrar se passaram mais de 3 horas desde o trauma.'
+  },
+  {
+    id: 'calcio',
+    cat: 'hemostasia',
+    badge: 'Adjuvante de Transfusão',
+    badgeClass: 'cat-danger',
+    name: 'Cálcio (Gluconato 10% ou Cloreto 10%)',
+    indication: 'Obrigatório quando hemoderivados são transfundidos para prevenir/tratar hipocalcemia induzida pelo citrato conservante.',
+    dose: '1 grama de Cálcio (30 mL de Gluconato de Cálcio 10% OU 10 mL de Cloreto de Cálcio 10%) IV/IO logo após o 1º hemoderivado transfundido.',
+    endpoint: 'Manutenção da contratilidade miocárdica e da cascata de coagulação.',
+    alerts: 'Administrar após o primeiro produto sanguíneo transfundido.'
+  },
+  {
+    id: 'salina_hipertonica_lidocaina',
+    cat: 'tce_local',
+    badge: 'TCE Herniação & Cricotireoidotomia',
+    badgeClass: 'cat-info',
+    name: 'Solução Salina Hipertônica (3%, 5% ou 23,4%) & Lidocaína Local',
+    indication: 'Salina Hipertônica: sinais de herniação cerebral (pupilas assimétricas/fixas/dilatadas ou posturação anormal). Lidocaína: anestesia local antes de cricotireoidotomia em ferido consciente.',
+    dose: 'Salina Hipertônica: 250 mL a 3% ou 5% OU 30 mL a 23,4% IV/IO em pelo menos 10 min + lavagem salina (repetir em 20 min se sem resposta; máx 2 doses).',
+    endpoint: 'Reversão dos sinais de herniação / redução da pressão intracraniana.',
+    alerts: 'NÃO usar salina hipertônica profilaticamente. Salina hipertônica NÃO é fluido de ressuscitação volêmica. Monitorar sítio IV/IO contra extravasamento.'
+  }
+];
+
+// Estado do Cartão DD Form 1380
+const dd1380State = {
+  evacPrio: 'URGENTE (Categoria A — Até 1 hora)',
+  mech: [],
+  body: [],
+  proc: [],
+  meds: []
+};
+
+// ============================================================================
+// REGISTRO DE SERVICE WORKER OFFLINE EMBUTIDO (BLOB URL)
+// ============================================================================
+function registerInlineServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  const swCode = `
+    const CACHE_NAME = 'guia-aph-combate-militar-v2026-1';
+    self.addEventListener('install', (event) => {
+      self.skipWaiting();
+      event.waitUntil(
+        caches.open(CACHE_NAME).then((cache) => {
+          return cache.addAll([self.location.href]).catch(() => {});
+        })
+      );
+    });
+    self.addEventListener('activate', (event) => {
+      event.waitUntil(self.clients.claim());
+    });
+    self.addEventListener('fetch', (event) => {
+      if (event.request.method !== 'GET') return;
+      event.respondWith(
+        caches.match(event.request).then((cached) => {
+          return cached || fetch(event.request).then((resp) => {
+            const clone = resp.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
+            return resp;
+          }).catch(() => cached);
+        })
+      );
+    });
+  `;
+  try {
+    const blob = new Blob([swCode], { type: 'application/javascript' });
+    const swUrl = URL.createObjectURL(blob);
+    navigator.serviceWorker.register(swUrl).catch(() => {});
+  } catch (_) {}
+}
+
+function updateNetworkBadge() {
+  const dot = document.getElementById('offlineStatusDot');
+  const txt = document.getElementById('offlineStatusText');
+  if (!dot || !txt) return;
+  if (navigator.onLine) {
+    dot.style.background = '#38b778';
+    dot.style.boxShadow = '0 0 8px #38b778';
+    txt.textContent = '100% Offline Pronto • Salvamento Automático (localStorage) Ativo';
+  } else {
+    dot.style.background = '#e3ca8b';
+    dot.style.boxShadow = '0 0 8px #e3ca8b';
+    txt.textContent = 'Operando Sem Internet (Modo Offline) • Dados Salvos Localmente';
+  }
+}
+
+// ============================================================================
+// PERSISTÊNCIA AUTOMÁTICA NO NAVEGADOR (localStorage)
+// ============================================================================
+const DD1380_FIELD_IDS = [
+  'ddName', 'ddIdNum', 'ddUnit', 'ddDate', 'ddTime', 'ddBloodType', 'ddAllergies',
+  'ddInjuryDesc', 'vTime1', 'vTime2', 'vAvpu1', 'vAvpu2', 'vPulse1', 'vPulse2',
+  'vResp1', 'vResp2', 'vBp1', 'vBp2', 'vO21', 'vO22', 'vPain1', 'vPain2',
+  'ddTq1Loc', 'ddTq1Time', 'ddTq1Conv', 'ddTq2Loc', 'ddTq2Time', 'ddTq2Conv',
+  'ddFluidType', 'ddFluidVol', 'ddFluidTime', 'ddMedDetails', 'ddNotes',
+  'ddMedicName', 'ddMedicUnit'
+];
+
+function collectDD1380DataObject() {
+  const fields = {};
+  DD1380_FIELD_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) fields[id] = el.value;
+  });
+  let sigDataUrl = null;
+  if (sigCanvas && hasSignature) {
+    try { sigDataUrl = sigCanvas.toDataURL('image/png'); } catch (_) {}
+  }
+  return {
+    version: '2026-05-01',
+    savedAt: new Date().toISOString(),
+    fields,
+    chips: {
+      evacPrio: dd1380State.evacPrio,
+      mech: [...dd1380State.mech],
+      body: [...dd1380State.body],
+      proc: [...dd1380State.proc],
+      meds: [...dd1380State.meds]
+    },
+    signature: sigDataUrl
+  };
+}
+
+function saveDD1380ToLocalStorage() {
+  try {
+    const data = collectDD1380DataObject();
+    localStorage.setItem(STORAGE_KEY_DD1380, JSON.stringify(data));
+  } catch (_) {}
+}
+
+function applyDD1380DataObject(data) {
+  if (!data || !data.fields) return;
+  DD1380_FIELD_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && data.fields[id] !== undefined) {
+      el.value = data.fields[id];
+    }
+  });
+
+  if (data.chips) {
+    dd1380State.evacPrio = data.chips.evacPrio || 'URGENTE (Categoria A — Até 1 hora)';
+    dd1380State.mech = Array.isArray(data.chips.mech) ? [...data.chips.mech] : [];
+    dd1380State.body = Array.isArray(data.chips.body) ? [...data.chips.body] : [];
+    dd1380State.proc = Array.isArray(data.chips.proc) ? [...data.chips.proc] : [];
+    dd1380State.meds = Array.isArray(data.chips.meds) ? [...data.chips.meds] : [];
+
+    document.querySelectorAll('[data-dd-single="evacPrio"]').forEach(btn => {
+      const val = btn.getAttribute('data-val');
+      btn.classList.remove('selected', 'selected-red');
+      if (val === dd1380State.evacPrio) {
+        btn.classList.add(val.includes('URGENTE') ? 'selected-red' : 'selected');
+      }
+    });
+
+    ['mech', 'body', 'proc', 'meds'].forEach(group => {
+      document.querySelectorAll(`[data-dd-multi="${group}"]`).forEach(btn => {
+        const val = btn.getAttribute('data-val');
+        btn.classList.toggle('selected', dd1380State[group].includes(val));
+      });
+    });
+  }
+
+  if (data.signature && sigCanvas && sigCtx) {
+    const img = new Image();
+    img.onload = () => {
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      sigCtx.drawImage(img, 0, 0, sigCanvas.width, sigCanvas.height);
+      hasSignature = true;
+    };
+    img.src = data.signature;
+  } else {
+    clearSignaturePad();
+  }
+}
+
+function restoreDD1380FromLocalStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_DD1380);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    applyDD1380DataObject(parsed);
+  } catch (_) {}
+}
+
+function saveToolsStateToLocalStorage() {
+  try {
+    const tqCrits = Array.from(document.querySelectorAll('#tfcTqCriteriaChips .chip-btn.selected-green'))
+      .map(c => c.getAttribute('data-tqcrit'));
+    const state = {
+      currentTab,
+      currentMode,
+      cufTqStart,
+      cufTqLimb: document.getElementById('cufTqLimb')?.value || '',
+      cufTqPos: document.getElementById('cufTqPos')?.value || '',
+      cufOpId: document.getElementById('cufOpId')?.value || '',
+      cufOpNotes: document.getElementById('cufOpNotes')?.value || '',
+      tfcBurnTbsa: document.getElementById('tfcBurnTbsa')?.value || '30',
+      tfcBurnWeight: document.getElementById('tfcBurnWeight')?.value || '90',
+      tfcTqMinutes: document.getElementById('tfcTqMinutes')?.value || '75',
+      tfcTqCrits: tqCrits,
+      tfcOpMarches: document.getElementById('tfcOpMarches')?.value || '',
+      tfcOpPaws: document.getElementById('tfcOpPaws')?.value || '',
+      pharmaWeightInput: document.getElementById('pharmaWeightInput')?.value || '80',
+      pharmaScenarioSelect: document.getElementById('pharmaScenarioSelect')?.value || 'non_combat',
+      nlLine1: document.getElementById('nlLine1')?.value || '',
+      nlLine2: document.getElementById('nlLine2')?.value || '',
+      nlLine3: document.getElementById('nlLine3')?.value || '',
+      nlLine4: document.getElementById('nlLine4')?.value || 'A — Nenhum equipamento especial',
+      nlLine5: document.getElementById('nlLine5')?.value || '',
+      nlLine6: document.getElementById('nlLine6')?.value || 'N — Sem tropas inimigas na área',
+      nlLine7: document.getElementById('nlLine7')?.value || 'A — Painéis de sinalização',
+      nlLine8: document.getElementById('nlLine8')?.value || 'A — Militar Brasileiro / Força Aliada',
+      nlLine9: document.getElementById('nlLine9')?.value || 'Nenhuma contaminação QBRN',
+      mistStatus: document.getElementById('mistStatus')?.value || 'INSTÁVEL — PRIORIDADE URGENTE',
+      mistMech: document.getElementById('mistMech')?.value || '',
+      mistInj: document.getElementById('mistInj')?.value || '',
+      mistSigns: document.getElementById('mistSigns')?.value || '',
+      mistTourniquets: document.getElementById('mistTourniquets')?.value || '',
+      mistTreat: document.getElementById('mistTreat')?.value || ''
+    };
+    localStorage.setItem(STORAGE_KEY_TOOLS, JSON.stringify(state));
+  } catch (_) {}
+}
+
+function restoreToolsStateFromLocalStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY_TOOLS);
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    const simpleIds = [
+      'cufTqLimb', 'cufTqPos', 'cufOpId', 'cufOpNotes',
+      'tfcBurnTbsa', 'tfcBurnWeight', 'tfcTqMinutes', 'tfcOpMarches', 'tfcOpPaws',
+      'pharmaWeightInput', 'pharmaScenarioSelect',
+      'nlLine1', 'nlLine2', 'nlLine3', 'nlLine4', 'nlLine5', 'nlLine6', 'nlLine7', 'nlLine8', 'nlLine9',
+      'mistStatus', 'mistMech', 'mistInj', 'mistSigns', 'mistTourniquets', 'mistTreat'
+    ];
+    simpleIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && s[id] !== undefined && s[id] !== '') el.value = s[id];
+    });
+    if (Array.isArray(s.tfcTqCrits)) {
+      document.querySelectorAll('#tfcTqCriteriaChips .chip-btn').forEach(btn => {
+        btn.classList.toggle('selected-green', s.tfcTqCrits.includes(btn.getAttribute('data-tqcrit')));
+      });
+    }
+    if (s.cufTqStart) {
+      resumeCufTqTimer(s.cufTqStart);
+    }
+    if (s.currentMode) currentMode = s.currentMode;
+    if (s.currentTab) currentTab = s.currentTab;
+  } catch (_) {}
+}
+
+// ============================================================================
+// UTILITÁRIOS DE INTERFACE E NAVEGAÇÃO
+// ============================================================================
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { toast.style.display = 'none'; }, 2500);
+}
+
+function applyViewModeDOM(mode) {
+  document.querySelectorAll('.mode-switch-btn').forEach(btn => {
+    const isMatch = btn.getAttribute('data-mode') === mode;
+    btn.classList.toggle('active', isMatch);
+    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+  });
+  document.querySelectorAll('.mode-view').forEach(view => {
+    const isMatch = view.getAttribute('data-mode-content') === mode;
+    view.classList.toggle('active-mode', isMatch);
+    view.style.display = isMatch ? 'block' : 'none';
+  });
+}
+
+function switchViewMode(mode, silent) {
+  if (mode !== 'educacional' && mode !== 'operacional') return;
+  currentMode = mode;
+  applyViewModeDOM(mode);
+  saveToolsStateToLocalStorage();
+  if (!silent) {
+    showToast(mode === 'educacional' ? 'Modo Educacional ativado' : 'Modo Operacional ativado');
+  }
+}
+
+function scrollToModuleHeader(secEl) {
+  if (!secEl) return;
+  const headerTarget = secEl.querySelector('.module-title') || secEl;
+  document.querySelectorAll('.foreground-focus').forEach(node => node.classList.remove('foreground-focus'));
+  secEl.classList.add('foreground-focus');
+  clearTimeout(focusTimer);
+  focusTimer = setTimeout(() => secEl.classList.remove('foreground-focus'), 2200);
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      const rect = headerTarget.getBoundingClientRect();
+      window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 16), behavior: 'smooth' });
+    }, 40);
+  });
+}
+
+function switchModuleTab(target, silent) {
+  if (!target) return;
+  currentTab = target;
+  const allBtns = document.querySelectorAll('#mainNavGrid .nav-btn');
+  const allSecs = document.querySelectorAll('.tab-section');
+  let matchedBtn = null;
+  let matchedSec = null;
+
+  allBtns.forEach(btn => {
+    const isMatch = btn.getAttribute('data-tab') === target;
+    btn.classList.toggle('active', isMatch);
+    if (isMatch) matchedBtn = btn;
+  });
+
+  allSecs.forEach(sec => {
+    const isMatch = sec.id === 'tab-' + target;
+    sec.classList.toggle('active-tab', isMatch);
+    sec.style.display = isMatch ? 'block' : 'none';
+    if (isMatch) matchedSec = sec;
+  });
+
+  applyViewModeDOM(currentMode);
+  saveToolsStateToLocalStorage();
+
+  if (matchedBtn && !silent) {
+    const labelSpan = matchedBtn.querySelector('span:last-child');
+    showToast(labelSpan ? labelSpan.textContent.trim() : matchedBtn.textContent.trim());
+    if (matchedSec) scrollToModuleHeader(matchedSec);
+  }
+}
+
+async function copyTextToClipboard(textareaEl, text) {
+  if (textareaEl) {
+    if (textareaEl.parentElement) textareaEl.parentElement.style.display = 'block';
+    if ('value' in textareaEl) {
+      textareaEl.value = text;
+      textareaEl.focus();
+      textareaEl.select();
+    } else {
+      textareaEl.textContent = text;
+    }
+  }
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    }
+  } catch (_) { copied = false; }
+  if (!copied && textareaEl && 'select' in textareaEl) {
+    try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
+  }
+  return copied;
+}
+
+function getNowTimeStr() {
+  const d = new Date();
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+
+function getTodayDateStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function downloadFileBlob(filename, contentStr, mimeType) {
+  const blob = new Blob([contentStr], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+// ============================================================================
+// LÓGICA CAPÍTULO 1 (CUF — CUIDADOS SOB FOGO)
+// ============================================================================
+function selectCufScenario(key) {
+  const item = CUF_SCENARIOS[key];
+  if (!item) return;
+  document.querySelectorAll('#cufActionSelector .selector-item-btn').forEach(btn => {
+    btn.classList.toggle('selected', btn.getAttribute('data-cuf-scen') === key);
+  });
+  document.getElementById('cufOpTacticalText').textContent = item.tactical;
+  document.getElementById('cufOpMedicalText').textContent = item.medical;
+}
+
+function renderCufTqClockTick() {
+  if (!cufTqStart) return;
+  const sec = Math.max(0, Math.floor((Date.now() - cufTqStart) / 1000));
+  const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+  const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  document.getElementById('cufTqClock').textContent = `${h}:${m}:${s}`;
+}
+
+function resumeCufTqTimer(savedStartTimestamp) {
+  cufTqStart = savedStartTimestamp;
+  const dt = new Date(cufTqStart);
+  const tsStr = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+  document.getElementById('cufTqTimestamp').textContent = `Aplicado às ${tsStr} (Salvo localmente)`;
+  renderCufTqClockTick();
+  if (cufTqInterval) clearInterval(cufTqInterval);
+  cufTqInterval = setInterval(renderCufTqClockTick, 1000);
+}
+
+function startCufTqTimer() {
+  resumeCufTqTimer(Date.now());
+  saveToolsStateToLocalStorage();
+  const dt = new Date(cufTqStart);
+  const nowStr = String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+  showToast(`Torniquete CUF registrado às ${nowStr}`);
+}
+
+function resetCufTqTimer() {
+  if (cufTqInterval) clearInterval(cufTqInterval);
+  cufTqStart = null;
+  document.getElementById('cufTqClock').textContent = '00:00:00';
+  document.getElementById('cufTqTimestamp').textContent = 'Aguardando disparo';
+  saveToolsStateToLocalStorage();
+}
+
+// ============================================================================
+// LÓGICA CAPÍTULO 2 (TFC — CUIDADOS TÁTICOS EM CAMPO)
+// ============================================================================
+function updateTfcBurnCalculator() {
+  const tbsa = parseFloat(document.getElementById('tfcBurnTbsa')?.value) || 0;
+  const weight = parseFloat(document.getElementById('tfcBurnWeight')?.value) || 80;
+  const rateTile = document.getElementById('tfcBurnRateTile');
+  const subTile = document.getElementById('tfcBurnCalcSub');
+  const alertBox = document.getElementById('tfcBurnAlert');
+  if (!rateTile) return;
+
+  if (tbsa <= 20) {
+    rateTile.textContent = 'Não Indicada IV';
+    subTile.textContent = `SCQ ${tbsa}% (≤ 20%): líquidos VO (Via Oral) se consciente`;
+    alertBox.className = 'sim-status status-blocked';
+    alertBox.textContent = 'Queimaduras ≤ 20% SCQ (Superfície Corporal Queimada): ressuscitação volêmica IV (Intravenosa) formal pela Regra dos Dez não é necessária. Considere fluidos VO (Via Oral) se consciente.';
+    return;
+  }
+
+  const base = tbsa * 10;
+  const extra = weight > 80 ? Math.floor((weight - 80) / 10) * 100 : 0;
+  const total = base + extra;
+
+  rateTile.textContent = `${total} mL/h`;
+  subTile.textContent = extra > 0
+    ? `${tbsa}% × 10 = ${base} + ${extra} mL/h (peso ${weight} kg)`
+    : `${tbsa}% × 10 = ${base} mL/h (faixa 40–80 kg)`;
+  alertBox.className = 'sim-status status-attenuated';
+  alertBox.textContent = `Iniciar infusão a ${total} mL/h com Ringer Lactato, SF 0,9% (Soro Fisiológico) ou Hextend (coloide — máx. 1000 mL). Se houver choque hemorrágico associado, ressuscitação do choque hemorrágico tem prioridade!`;
+}
+
+function updateTfcTqDecision() {
+  const mins = parseFloat(document.getElementById('tfcTqMinutes')?.value) || 0;
+  const chips = document.querySelectorAll('#tfcTqCriteriaChips .chip-btn');
+  const activeCrits = Array.from(chips).filter(c => c.classList.contains('selected-green')).map(c => c.getAttribute('data-tqcrit'));
+  const box = document.getElementById('tfcTqDecisionBox');
+  if (!box) return;
+
+  const hasAll3 = activeCrits.includes('no_shock') && activeCrits.includes('can_monitor') && activeCrits.includes('not_amputation');
+
+  if (mins >= 360) {
+    box.className = 'sim-status status-penetrating';
+    box.innerHTML = `<strong>TEMPO ≥ 6 HORAS (${Math.floor(mins/60)}h ${mins%60}m):</strong> NÃO remover torniquete em campo! Manter aplicado e evacuar para instalação com suporte laboratorial e monitoramento avançado.`;
+    return;
+  }
+  if (!hasAll3) {
+    box.className = 'sim-status status-penetrating';
+    box.innerHTML = `<strong>NÃO CONVERTER TORNIQUETE:</strong> Todos os 3 critérios devem estar presentes (ausência de choque, monitoramento contínuo e não ser amputação). Mantenha o torniquete e registre o horário no Cartão DD Form 1380.`;
+    return;
+  }
+  if (mins >= 120) {
+    box.className = 'sim-status status-attenuated';
+    box.innerHTML = `<strong>ENTRE 2 E 6 HORAS (${Math.floor(mins/60)}h ${mins%60}m):</strong> Critérios clínicos atendidos, mas excedeu 2 horas. Socorristas básicos — ASM (Todos os Combatentes) e CLS (Socorrista de Combate) — NÃO devem tentar conversão sem direção médica avançada.`;
+    return;
+  }
+  box.className = 'sim-status status-blocked';
+  box.innerHTML = `<strong>ELEGÍVEL PARA CONVERSÃO (&lt; 2 HORAS — ${mins} min):</strong> Empacotar ferida com curativo hemostático (≥ 3 min pressão direta), afrouxar lentamente o torniquete deixando-o no lugar caso volte a sangrar, e anotar horário de conversão no Cartão DD Form 1380.`;
+}
+
+// ============================================================================
+// LÓGICA CAPÍTULO 3 (TACEVAC — 9-LINE / MIST ESTRUTURADO)
+// ============================================================================
+function updateTacEvaluator() {
+  const active = Array.from(document.querySelectorAll('#tacCondChips .chip-btn.selected, #tacCondChips .chip-btn.selected-red'))
+    .map(b => b.getAttribute('data-taccond'));
+  const box = document.getElementById('tacEvalResult');
+  if (!box) return;
+
+  if (!active.length) {
+    box.className = 'sim-status status-attenuated';
+    box.textContent = 'Selecione as condições acima para obter a recomendação imediata de evacuação.';
+    return;
+  }
+
+  const hasPcr = active.includes('pcr_curto');
+  const o2List = active.filter(k => k !== 'pcr_curto');
+  let html = '';
+
+  if (hasPcr) {
+    html += '<strong>PROTOCOLO PCR (Parada Cardiorrespiratória) EM EVACUAÇÃO:</strong> Realizar <strong>NDC (Descompressão por Agulha) bilateral</strong> no tórax imediatamente para descartar pneumotórax hipertensivo e iniciar <strong>RCP (Reanimação Cardiopulmonar)</strong> (pois não há lesões obviamente fatais e a chegada à unidade cirúrgica é breve), sem comprometer a missão ou outras vítimas.<br>';
+  }
+  if (o2List.length > 0) {
+    html += `<strong>OXIGENOTERAPIA SUPLEMENTAR INDICADA:</strong> Administrar oxigênio suplementar durante o transporte (${o2List.length} critério(s) presente(s)). Se TCE (Traumatismo Cranioencefálico), manter <strong>SpO2 ≥ 92%</strong>.`;
+  }
+  box.className = hasPcr ? 'sim-status status-penetrating' : 'sim-status status-blocked';
+  box.innerHTML = html;
+}
+
+function importDD1380IntoMist() {
+  const prio = dd1380State.evacPrio || '';
+  const name = document.getElementById('ddName')?.value.trim() || 'Combatente';
+  document.getElementById('nlLine3').value = `${prio} — 1 Paciente (${name})`;
+  document.getElementById('mistMech').value = dd1380State.mech.join(', ') || '';
+  const body = dd1380State.body.join(', ');
+  const desc = document.getElementById('ddInjuryDesc')?.value.trim() || '';
+  document.getElementById('mistInj').value = [body, desc].filter(Boolean).join(' | ');
+
+  const avpu = document.getElementById('vAvpu2')?.value || document.getElementById('vAvpu1')?.value || '';
+  const pulse = document.getElementById('vPulse2')?.value || document.getElementById('vPulse1')?.value || '';
+  const bp = document.getElementById('vBp2')?.value || document.getElementById('vBp1')?.value || '';
+  const spo2 = document.getElementById('vO22')?.value || document.getElementById('vO21')?.value || '';
+  document.getElementById('mistSigns').value = [
+    avpu ? `AVPU: ${avpu}` : '',
+    pulse ? `Pulso: ${pulse}` : '',
+    bp ? `PA: ${bp}` : '',
+    spo2 ? `O2/CO2: ${spo2}` : ''
+  ].filter(Boolean).join(' | ');
+
+  const tq1Loc = document.getElementById('ddTq1Loc')?.value.trim();
+  const tq1Time = document.getElementById('ddTq1Time')?.value;
+  const tq2Loc = document.getElementById('ddTq2Loc')?.value.trim();
+  const tq2Time = document.getElementById('ddTq2Time')?.value;
+  const tqArr = [];
+  if (tq1Loc) tqArr.push(`TQ1: ${tq1Loc} (${tq1Time || '--:--'})`);
+  if (tq2Loc) tqArr.push(`TQ2: ${tq2Loc} (${tq2Time || '--:--'})`);
+  document.getElementById('mistTourniquets').value = tqArr.join(' | ') || 'Nenhum torniquete registrado';
+
+  const procs = dd1380State.proc.join(', ');
+  const meds = dd1380State.meds.join(', ');
+  const fluid = document.getElementById('ddFluidType')?.value;
+  const fluidVol = document.getElementById('ddFluidVol')?.value.trim();
+  const fluidStr = (fluid && !fluid.startsWith('Nenhum')) ? `${fluid} (${fluidVol || '-'})` : '';
+  document.getElementById('mistTreat').value = [procs, meds, fluidStr].filter(Boolean).join(' | ');
+
+  saveToolsStateToLocalStorage();
+  showToast('Dados do DD Form 1380 importados para o Cartão 9-Line / MIST!');
+}
+
+function buildStructured9LineMistText() {
+  const preBoard = Array.from(document.querySelectorAll('#tacPreBoardChips .chip-btn.selected'))
+    .map(b => b.getAttribute('data-preboard'));
+
+  return [
+    '====================================================================',
+    '  CHECKLIST DE TRANSIÇÃO E EVACUAÇÃO TÁTICA (9-LINE / MIST)         ',
+    '====================================================================',
+    '--- SOLICITAÇÃO 9-LINE MEDEVAC (EVACUAÇÃO MÉDICA) ------------------',
+    `LINHA 1 (Localização/Coord): ${document.getElementById('nlLine1')?.value.trim() || '-'}`,
+    `LINHA 2 (Freq/Indicativo)  : ${document.getElementById('nlLine2')?.value.trim() || '-'}`,
+    `LINHA 3 (Precedência)      : ${document.getElementById('nlLine3')?.value.trim() || '-'}`,
+    `LINHA 4 (Equip. Especial)  : ${document.getElementById('nlLine4')?.value || '-'}`,
+    `LINHA 5 (Maca / Ambulante) : ${document.getElementById('nlLine5')?.value.trim() || '-'}`,
+    `LINHA 6 (Segurança HLZ)    : ${document.getElementById('nlLine6')?.value || '-'}`,
+    `LINHA 7 (Marcação Zona)    : ${document.getElementById('nlLine7')?.value || '-'}`,
+    `LINHA 8 (Nacional/Status)  : ${document.getElementById('nlLine8')?.value || '-'}`,
+    `LINHA 9 (Contam. QBRN)     : ${document.getElementById('nlLine9')?.value || '-'}`,
+    '--- PASSAGEM CLÍNICA MIST ESTRUTURADA ------------------------------',
+    `STATUS CLÍNICO             : ${document.getElementById('mistStatus')?.value || '-'}`,
+    `M (Mecanismo de Lesão)     : ${document.getElementById('mistMech')?.value.trim() || '-'}`,
+    `I (Lesões Identificadas)   : ${document.getElementById('mistInj')?.value.trim() || '-'}`,
+    `S (Sinais e Sintomas)      : ${document.getElementById('mistSigns')?.value.trim() || '-'}`,
+    `TORNIQUETES & HORÁRIOS     : ${document.getElementById('mistTourniquets')?.value.trim() || '-'}`,
+    `T (Tratamentos Realizados) : ${document.getElementById('mistTreat')?.value.trim() || '-'}`,
+    `CONFERÊNCIA PRÉ-EMBARQUE   : ${preBoard.length ? preBoard.join(' • ') : 'Não marcada'}`,
+    '===================================================================='
+  ].join('\n');
+}
+
+// ============================================================================
+// LÓGICA CAPÍTULO 4 (FARMACOLOGIA TÁTICA 2026)
+// ============================================================================
+function renderPharmaCards(category = 'all') {
+  const grid = document.getElementById('pharmaCardsGrid');
+  if (!grid) return;
+  const list = category === 'all' ? PHARMA_DATABASE : PHARMA_DATABASE.filter(m => m.cat === category);
+
+  grid.innerHTML = list.map(med => `
+    <div class="card">
+      <span class="cat-badge ${med.badgeClass}">${med.badge}</span>
+      <h3>${med.name}</h3>
+      <p><strong>Indicação (Diretrizes 2026):</strong> ${med.indication}</p>
+      <p><strong>Dose e Via:</strong> <span style="color:var(--gold); font-weight:700;">${med.dose}</span></p>
+      <p><strong>Alvo / Meta Clínica:</strong> ${med.endpoint}</p>
+      <p style="color:#f3a6a6; font-size:0.88rem;"><strong>Alertas Críticos:</strong> ${med.alerts}</p>
+    </div>
+  `).join('');
+}
+
+function updatePharmaCalculator() {
+  const w = parseFloat(document.getElementById('pharmaWeightInput')?.value) || 80;
+  const scen = document.getElementById('pharmaScenarioSelect')?.value || 'non_combat';
+  const ketIvTile = document.getElementById('pharmaKetIvTile');
+  const sedIvTile = document.getElementById('pharmaSedIvTile');
+  const sedImTile = document.getElementById('pharmaSedImTile');
+  const banner = document.getElementById('pharmaGuidanceBanner');
+  if (!ketIvTile) return;
+
+  ketIvTile.textContent = `${(w * 0.2).toFixed(1)} – ${(w * 0.3).toFixed(1)} mg`;
+  sedIvTile.textContent = `${Math.round(w * 1)} – ${Math.round(w * 2)} mg`;
+  sedImTile.textContent = `${Math.round(w * 2)} – ${Math.round(w * 3)} mg`;
+
+  if (scen === 'stay_fight') {
+    banner.className = 'sim-status status-blocked';
+    banner.innerHTML = '<strong>PRESCRIÇÃO CWMP — PACOTE ORAL (MISSÃO-CAPAZ):</strong> Acetaminofeno 1000–1300 mg VO 8/8h + Meloxicam 15 mg VO 1x/dia + <strong>Suzetrigina 100 mg VO dose única (2×50 mg) depois 50 mg VO 12/12h</strong>.';
+  } else if (scen === 'non_combat') {
+    banner.className = 'sim-status status-attenuated';
+    banner.innerHTML = `<strong>DOR MODERADA/GRAVE (NÃO MISSÃO-CAPAZ):</strong> CWMP + <strong>Cetamina</strong> 100 mg IM ou 50 mg IN [100 mg/mL] ou 25 mg (${(w*0.2).toFixed(1)}–${(w*0.3).toFixed(1)} mg) IV/IO lento 1 min OU <strong>Escetamina 14 ou 28 mg IN × 1</strong>. Desarmar combatente e anotar AVPU (Alerta, Verbal, Dor, Inconsciente) antes!`;
+  } else {
+    banner.className = 'sim-status status-penetrating';
+    banner.innerHTML = `<strong>SEDAÇÃO DISSOCIATIVA (PROVEDORES AVANÇADOS):</strong> Cetamina ${Math.round(w*1)}–${Math.round(w*2)} mg IV/IO lento OU 300 mg (${Math.round(w*2)}–${Math.round(w*3)} mg) IM. Preparar suporte de via aérea. Midazolam 0,5–2 mg IV/IO apenas se fenômeno de emergência.`;
+  }
+}
+
+// ============================================================================
+// LÓGICA DD FORM 1380 (CARTÃO DIGITAL & ASSINATURA CANVAS)
+// ============================================================================
+let sigCanvas = null;
+let sigCtx = null;
+let isDrawingSig = false;
+let hasSignature = false;
+
+function initSignaturePad() {
+  sigCanvas = document.getElementById('dd1380-sig-canvas');
+  if (!sigCanvas) return;
+  const rect = sigCanvas.parentElement.getBoundingClientRect();
+  sigCanvas.width = rect.width || 400;
+  sigCanvas.height = rect.height || 120;
+  sigCtx = sigCanvas.getContext('2d');
+  sigCtx.strokeStyle = '#e3ca8b';
+  sigCtx.lineWidth = 2.2;
+  sigCtx.lineCap = 'round';
+
+  const getPos = (e) => {
+    const r = sigCanvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return { x: clientX - r.left, y: clientY - r.top };
+  };
+
+  const startDraw = (e) => {
+    isDrawingSig = true;
+    hasSignature = true;
+    const p = getPos(e);
+    sigCtx.beginPath();
+    sigCtx.moveTo(p.x, p.y);
+  };
+
+  const moveDraw = (e) => {
+    if (!isDrawingSig) return;
+    if (e.cancelable) e.preventDefault();
+    const p = getPos(e);
+    sigCtx.lineTo(p.x, p.y);
+    sigCtx.stroke();
+  };
+
+  const endDraw = () => {
+    if (isDrawingSig) {
+      isDrawingSig = false;
+      saveDD1380ToLocalStorage();
+    }
+  };
+
+  sigCanvas.addEventListener('mousedown', startDraw);
+  sigCanvas.addEventListener('mousemove', moveDraw);
+  window.addEventListener('mouseup', endDraw);
+  sigCanvas.addEventListener('touchstart', startDraw, { passive: true });
+  sigCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+  window.addEventListener('touchend', endDraw);
+}
+
+function clearSignaturePad() {
+  if (!sigCanvas || !sigCtx) return;
+  sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+  hasSignature = false;
+  saveDD1380ToLocalStorage();
+}
+
+function buildDD1380Report() {
+  const name = document.getElementById('ddName')?.value.trim() || 'Não informado';
+  const idNum = document.getElementById('ddIdNum')?.value.trim() || '-';
+  const unit = document.getElementById('ddUnit')?.value.trim() || '-';
+  const date = document.getElementById('ddDate')?.value || getTodayDateStr();
+  const time = document.getElementById('ddTime')?.value || '-';
+  const blood = document.getElementById('ddBloodType')?.value || 'Desconhecido';
+  const allergies = document.getElementById('ddAllergies')?.value.trim() || 'NKA (Nenhuma Alergia Conhecida)';
+
+  const mechStr = dd1380State.mech.length ? dd1380State.mech.join(', ') : 'Não especificado';
+  const bodyStr = dd1380State.body.length ? dd1380State.body.join(', ') : 'Não especificado';
+  const injDesc = document.getElementById('ddInjuryDesc')?.value.trim() || '-';
+
+  const v1 = `[${document.getElementById('vTime1')?.value || '--:--'}] AVPU: ${document.getElementById('vAvpu1')?.value} | Pulso: ${document.getElementById('vPulse1')?.value || '-'} | Resp: ${document.getElementById('vResp1')?.value || '-'} | PA: ${document.getElementById('vBp1')?.value || '-'} | O2/CO2: ${document.getElementById('vO21')?.value || '-'} | Dor: ${document.getElementById('vPain1')?.value || '-'}`;
+  const v2 = `[${document.getElementById('vTime2')?.value || '--:--'}] AVPU: ${document.getElementById('vAvpu2')?.value} | Pulso: ${document.getElementById('vPulse2')?.value || '-'} | Resp: ${document.getElementById('vResp2')?.value || '-'} | PA: ${document.getElementById('vBp2')?.value || '-'} | O2/CO2: ${document.getElementById('vO22')?.value || '-'} | Dor: ${document.getElementById('vPain2')?.value || '-'}`;
+
+  const tq1 = `${document.getElementById('ddTq1Loc')?.value.trim() || 'Nenhum'} | Aplicado: ${document.getElementById('ddTq1Time')?.value || '--:--'} | Status: ${document.getElementById('ddTq1Conv')?.value.trim() || '-'}`;
+  const tq2 = `${document.getElementById('ddTq2Loc')?.value.trim() || 'Nenhum'} | Aplicado: ${document.getElementById('ddTq2Time')?.value || '--:--'} | Status: ${document.getElementById('ddTq2Conv')?.value.trim() || '-'}`;
+
+  const procStr = dd1380State.proc.length ? dd1380State.proc.join(' • ') : 'Nenhum marcado';
+  const fluidStr = `${document.getElementById('ddFluidType')?.value} (${document.getElementById('ddFluidVol')?.value.trim() || '-'}) às ${document.getElementById('ddFluidTime')?.value || '--:--'}`;
+  const medsStr = dd1380State.meds.length ? dd1380State.meds.join(' • ') : 'Nenhuma marcada';
+  const medDet = document.getElementById('ddMedDetails')?.value.trim() || '-';
+  const notes = document.getElementById('ddNotes')?.value.trim() || '-';
+  const medic = `${document.getElementById('ddMedicName')?.value.trim() || '-'} (${document.getElementById('ddMedicUnit')?.value.trim() || '-'})`;
+
+  return [
+    '====================================================================',
+    '   GUIA DE APH DE COMBATE MILITAR — CARTÃO DD FORM 1380             ',
+    '   Criado por: Marcelo Almeida de Souza • CoTCCC 01 Mai 2026        ',
+    '====================================================================',
+    `NOME/INDICATIVO: ${name}   |   ID: ${idNum}`,
+    `UNIDADE: ${unit}   |   DATA: ${date}   |   HORA LESÃO: ${time}`,
+    `TIPO SANGUÍNEO: ${blood}   |   ALERGIAS: ${allergies}`,
+    `PRIORIDADE EVACUAÇÃO: ${dd1380State.evacPrio}`,
+    '--------------------------------------------------------------------',
+    `MECANISMO DE LESÃO: ${mechStr}`,
+    `REGIÕES ATINGIDAS: ${bodyStr}`,
+    `DESCRIÇÃO DAS LESÕES: ${injDesc}`,
+    '--------------------------------------------------------------------',
+    'SINAIS VITAIS SERIADOS:',
+    `  T1: ${v1}`,
+    `  T2: ${v2}`,
+    '--------------------------------------------------------------------',
+    'CONTROLE DE HEMORRAGIA & TORNIQUETES:',
+    `  TQ 01: ${tq1}`,
+    `  TQ 02 / JUNCIONAL: ${tq2}`,
+    '--------------------------------------------------------------------',
+    `PROCEDIMENTOS MARCH PAWS: ${procStr}`,
+    `HEMODERIVADOS / FLUIDOS: ${fluidStr}`,
+    '--------------------------------------------------------------------',
+    `MEDICAÇÕES ADMINISTRADAS: ${medsStr}`,
+    `DETALHES POSOLÓGICOS: ${medDet}`,
+    '--------------------------------------------------------------------',
+    `OBSERVAÇÕES CLÍNICAS: ${notes}`,
+    `SOCORRISTA RESPONSÁVEL: ${medic}`,
+    `ASSINATURA DIGITAL: ${hasSignature ? '[ASSINADO DIGITALMENTE NO CARTÃO]' : '[Pendente]'}`,
+    '===================================================================='
+  ].join('\n');
+}
+
+function exportDD1380JsonFile() {
+  const payload = collectDD1380DataObject();
+  const safeName = (payload.fields.ddName || 'ferido').replace(/[^a-zA-Z0-9_-]/g, '_');
+  const filename = `DD1380_${safeName}_${getTodayDateStr()}.json`;
+  downloadFileBlob(filename, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+  showToast(`Rascunho salvo em ${filename}`);
+}
+
+function exportOfflineHtmlCopy() {
+  saveDD1380ToLocalStorage();
+  saveToolsStateToLocalStorage();
+  const htmlDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  downloadFileBlob('Guia_APH_Combate_Militar_Offline.html', htmlDoc, 'text/html;charset=utf-8');
+  showToast('Cópia HTML 100% Offline baixada!');
+}
+
+// ============================================================================
+// DELEGAÇÃO GLOBAL DE EVENTOS (CLIQUES & INPUTS)
+// ============================================================================
+document.addEventListener('click', async (event) => {
+  // Download cópia 100% offline
+  if (event.target.closest('#btnDownloadOfflineHtml')) {
+    exportOfflineHtmlCopy();
+    return;
+  }
+
+  // 1. Alternância de Modo (Educacional / Operacional)
+  const modeBtn = event.target.closest('.mode-switch-btn');
+  if (modeBtn) {
+    switchViewMode(modeBtn.getAttribute('data-mode'), false);
+    return;
+  }
+
+  // 2. Navegação das 5 Abas Principais
+  const navBtn = event.target.closest('#mainNavGrid .nav-btn');
+  if (navBtn) {
+    switchModuleTab(navBtn.getAttribute('data-tab'), false);
+    if (navBtn.getAttribute('data-tab') === 'dd1380') {
+      setTimeout(() => {
+        if (sigCanvas && sigCanvas.width === 0) {
+          initSignaturePad();
+          restoreDD1380FromLocalStorage();
+        }
+      }, 60);
+    }
+    return;
+  }
+
+  // 3. Microchecagens Formativas (Cap 1, Cap 2, Cap 3)
+  const cufCheck = event.target.closest('[data-cuf-check]');
+  if (cufCheck) {
+    document.querySelectorAll('[data-cuf-check]').forEach(b => b.classList.remove('selected'));
+    cufCheck.classList.add('selected');
+    const fb = document.getElementById('cufCheckFeedback');
+    const ok = cufCheck.getAttribute('data-cuf-check') === 'b';
+    fb.style.display = 'block';
+    fb.className = ok ? 'sim-status status-blocked' : 'sim-status status-penetrating';
+    fb.textContent = ok
+      ? 'Correto! Na fase CUF (Cuidados Sob Fogo), o torniquete é aplicado SOBRE O UNIFORME, proximal ou "high and tight" (alto e apertado), priorizando superioridade de fogo e extração para cobertura.'
+      : 'Incorreto. Cortar uniforme, manipular vias aéreas ou iniciar acesso venoso sob fogo expõe a equipe a letalidade evitável.';
+    return;
+  }
+
+  const tfcCheck = event.target.closest('[data-tfc-check]');
+  if (tfcCheck) {
+    document.querySelectorAll('[data-tfc-check]').forEach(b => b.classList.remove('selected'));
+    tfcCheck.classList.add('selected');
+    const fb = document.getElementById('tfcCheckFeedback');
+    const ok = tfcCheck.getAttribute('data-tfc-check') === 'b';
+    fb.style.display = 'block';
+    fb.className = ok ? 'sim-status status-blocked' : 'sim-status status-penetrating';
+    fb.textContent = ok
+      ? 'Correto! Sem choque, eleva-se a cabeceira > 30°, afrouxa-se o colar cervical e administra-se 250 mL de solução salina hipertônica 3% ou 5% (ou 30 mL a 23,4%) IV/IO em ≥ 10 min + lavagem salina.'
+      : 'Incorreto. Nunca empacote ou suture crânio aberto, e não use Hextend (coloide) para tratar herniação cerebral.';
+    return;
+  }
+
+  const tacCheck = event.target.closest('[data-tac-check]');
+  if (tacCheck) {
+    document.querySelectorAll('[data-tac-check]').forEach(b => b.classList.remove('selected'));
+    tacCheck.classList.add('selected');
+    const fb = document.getElementById('tacCheckFeedback');
+    const ok = tacCheck.getAttribute('data-tac-check') === 'b';
+    fb.style.display = 'block';
+    fb.className = ok ? 'sim-status status-blocked' : 'sim-status status-penetrating';
+    fb.textContent = ok
+      ? 'Correto! Na evacuação tática (TACEVAC), realiza-se NDC (Descompressão por Agulha) bilateral obrigatória e pode-se tentar RCP (Reanimação Cardiopulmonar) se não houver lesões obviamente fatais e houver chegada breve à capacidade cirúrgica.'
+      : 'Incorreto. A chegada rápida à cirurgia durante a evacuação tática permite tentativa de RCP após descompressão bilateral em casos selecionados sem lesão fatal.';
+    return;
+  }
+
+  // 4. Capítulo 1 Operacional
+  const cufScenBtn = event.target.closest('#cufActionSelector .selector-item-btn');
+  if (cufScenBtn) {
+    selectCufScenario(cufScenBtn.getAttribute('data-cuf-scen'));
+    return;
+  }
+  if (event.target.closest('#btnStartCufTq')) { startCufTqTimer(); return; }
+  if (event.target.closest('#btnResetCufTq')) { resetCufTqTimer(); return; }
+  if (event.target.closest('#btnGenCufSummary')) {
+    const id = document.getElementById('cufOpId')?.value.trim() || 'Não informado';
+    const limb = document.getElementById('cufTqLimb')?.value || '-';
+    const pos = document.getElementById('cufTqPos')?.value || '-';
+    const ts = document.getElementById('cufTqTimestamp')?.textContent || '-';
+    const notes = document.getElementById('cufOpNotes')?.value.trim() || '-';
+    const txt = ['RESUMO FASE 1 — CUIDADOS SOB FOGO (CUF)', `Ferido: ${id}`, `Torniquete: ${limb} — ${pos}`, `Registro: ${ts}`, `Observações: ${notes}`].join('\n');
+    await copyTextToClipboard(document.getElementById('cufSummaryText'), txt);
+    showToast('Resumo CUF gerado e copiado!');
+    return;
+  }
+  if (event.target.closest('#btnClearCufSummary')) {
+    ['cufOpId', 'cufOpNotes', 'cufSummaryText'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+    document.getElementById('cufSummaryWrap').style.display = 'none';
+    saveToolsStateToLocalStorage();
+    return;
+  }
+
+  // 5. Capítulo 2 Operacional
+  const tqCritChip = event.target.closest('#tfcTqCriteriaChips .chip-btn');
+  if (tqCritChip) {
+    tqCritChip.classList.toggle('selected-green');
+    updateTfcTqDecision();
+    saveToolsStateToLocalStorage();
+    return;
+  }
+  if (event.target.closest('#btnGenTfcSummary')) {
+    const rate = document.getElementById('tfcBurnRateTile')?.textContent || '-';
+    const tqDec = document.getElementById('tfcTqDecisionBox')?.textContent || '-';
+    const march = document.getElementById('tfcOpMarches')?.value.trim() || '-';
+    const paws = document.getElementById('tfcOpPaws')?.value.trim() || '-';
+    const txt = ['RESUMO FASE 2 — CUIDADOS TÁTICOS EM CAMPO (TFC)', `MARCH: ${march}`, `PAWS: ${paws}`, `Queimaduras (Regra dos Dez): ${rate}`, `Status Torniquete: ${tqDec}`].join('\n');
+    await copyTextToClipboard(document.getElementById('tfcSummaryText'), txt);
+    showToast('Resumo TFC gerado e copiado!');
+    return;
+  }
+  if (event.target.closest('#btnClearTfcSummary')) {
+    ['tfcOpMarches', 'tfcOpPaws', 'tfcSummaryText'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+    document.getElementById('tfcSummaryWrap').style.display = 'none';
+    saveToolsStateToLocalStorage();
+    return;
+  }
+
+  // 6. Capítulo 3 Operacional (Checklist 9-Line / MIST Estruturado)
+  const tacCondChip = event.target.closest('#tacCondChips .chip-btn');
+  if (tacCondChip) {
+    if (tacCondChip.getAttribute('data-taccond') === 'pcr_curto') {
+      tacCondChip.classList.toggle('selected-red');
+    } else {
+      tacCondChip.classList.toggle('selected');
+    }
+    updateTacEvaluator();
+    return;
+  }
+  const preBoardChip = event.target.closest('#tacPreBoardChips .chip-btn');
+  if (preBoardChip) {
+    preBoardChip.classList.toggle('selected');
+    return;
+  }
+  if (event.target.closest('#btnImportDDToMist')) {
+    importDD1380IntoMist();
+    return;
+  }
+  if (event.target.closest('#btnGenMistSummary')) {
+    const txt = buildStructured9LineMistText();
+    await copyTextToClipboard(document.getElementById('mistText'), txt);
+    showToast('Cartão 9-Line / MIST gerado e copiado!');
+    return;
+  }
+  if (event.target.closest('#btnClearMist')) {
+    ['nlLine1', 'nlLine2', 'nlLine3', 'nlLine5', 'mistMech', 'mistInj', 'mistSigns', 'mistTourniquets', 'mistTreat', 'mistText'].forEach(id => {
+      const e = document.getElementById(id);
+      if (e) e.value = '';
+    });
+    document.querySelectorAll('#tacPreBoardChips .chip-btn').forEach(b => b.classList.remove('selected'));
+    document.getElementById('mistWrap').style.display = 'none';
+    saveToolsStateToLocalStorage();
+    return;
+  }
+
+  // 7. Capítulo 4 (Farmacologia)
+  const pharmaCatBtn = event.target.closest('#pharmaFilterBar .pill-btn');
+  if (pharmaCatBtn) {
+    document.querySelectorAll('#pharmaFilterBar .pill-btn').forEach(b => b.classList.remove('active'));
+    pharmaCatBtn.classList.add('active');
+    renderPharmaCards(pharmaCatBtn.getAttribute('data-pcat'));
+    return;
+  }
+  const rxChip = event.target.closest('#pharmaQuickSelectChips .chip-btn');
+  if (rxChip) {
+    rxChip.classList.toggle('selected');
+    return;
+  }
+  if (event.target.closest('#btnGenPharmaRx')) {
+    const picked = Array.from(document.querySelectorAll('#pharmaQuickSelectChips .chip-btn.selected')).map(c => '• ' + c.getAttribute('data-rx'));
+    const txt = ['PRESCRIÇÃO / ADMINISTRAÇÃO APH DE COMBATE 2026', ...(picked.length ? picked : ['• Nenhum fármaco selecionado'])].join('\n');
+    await copyTextToClipboard(document.getElementById('pharmaRxText'), txt);
+    showToast('Resumo farmacológico copiado!');
+    return;
+  }
+  if (event.target.closest('#btnClearPharmaRx')) {
+    document.querySelectorAll('#pharmaQuickSelectChips .chip-btn').forEach(c => c.classList.remove('selected'));
+    document.getElementById('pharmaRxWrap').style.display = 'none';
+    return;
+  }
+
+  // 8. DD Form 1380 Interações, Exportação Texto, JSON e Impressão
+  const nowBtn = event.target.closest('[data-now-target]');
+  if (nowBtn) {
+    const targetInput = document.getElementById(nowBtn.getAttribute('data-now-target'));
+    if (targetInput) {
+      targetInput.value = getNowTimeStr();
+      saveDD1380ToLocalStorage();
+      showToast(`Horário registrado: ${targetInput.value}`);
+    }
+    return;
+  }
+
+  if (event.target.closest('#btnStampVitalsNow')) {
+    const now = getNowTimeStr();
+    document.getElementById('vTime1').value = now;
+    document.getElementById('vTime2').value = now;
+    saveDD1380ToLocalStorage();
+    showToast(`Horário ${now} aplicado aos sinais vitais`);
+    return;
+  }
+
+  const ddSingle = event.target.closest('[data-dd-single]');
+  if (ddSingle) {
+    const group = ddSingle.getAttribute('data-dd-single');
+    const val = ddSingle.getAttribute('data-val');
+    dd1380State[group] = val;
+    ddSingle.parentElement.querySelectorAll('.chip-btn').forEach(b => {
+      b.classList.remove('selected', 'selected-red');
+    });
+    ddSingle.classList.add(val.includes('URGENTE') ? 'selected-red' : 'selected');
+    saveDD1380ToLocalStorage();
+    return;
+  }
+
+  const ddMulti = event.target.closest('[data-dd-multi]');
+  if (ddMulti) {
+    const group = ddMulti.getAttribute('data-dd-multi');
+    const val = ddMulti.getAttribute('data-val');
+    const arr = dd1380State[group];
+    const idx = arr.indexOf(val);
+    if (idx >= 0) {
+      arr.splice(idx, 1);
+      ddMulti.classList.remove('selected');
+    } else {
+      arr.push(val);
+      ddMulti.classList.add('selected');
+    }
+    saveDD1380ToLocalStorage();
+    return;
+  }
+
+  if (event.target.closest('#btnClearSig')) {
+    clearSignaturePad();
+    showToast('Assinatura limpa');
+    return;
+  }
+
+  if (event.target.closest('#btnGenerateDD1380') || event.target.closest('#btnBuildDD1380Bottom')) {
+    const report = buildDD1380Report();
+    const wrap = document.getElementById('dd1380OutputWrap');
+    const pre = document.getElementById('dd1380FinalText');
+    wrap.style.display = 'block';
+    pre.textContent = report;
+    await copyTextToClipboard(null, report);
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    showToast('DD Form 1380 exportado em texto estruturado e copiado!');
+    return;
+  }
+
+  if (event.target.closest('#btnExportJsonDD1380') || event.target.closest('#btnExportJsonDD1380Bottom')) {
+    exportDD1380JsonFile();
+    return;
+  }
+
+  if (event.target.closest('#btnImportJsonTrigger') || event.target.closest('#btnImportJsonTriggerBottom')) {
+    document.getElementById('dd1380JsonFileInput')?.click();
+    return;
+  }
+
+  if (event.target.closest('#btnResetDD1380')) {
+    DD1380_FIELD_IDS.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.tagName !== 'SELECT') el.value = '';
+    });
+    document.getElementById('ddBloodType').selectedIndex = 0;
+    document.getElementById('vAvpu1').selectedIndex = 0;
+    document.getElementById('vAvpu2').selectedIndex = 0;
+    document.getElementById('ddFluidType').selectedIndex = 0;
+    document.getElementById('ddAllergies').value = 'NKA (Nenhuma Alergia Conhecida)';
+    document.getElementById('ddDate').value = getTodayDateStr();
+    dd1380State.evacPrio = 'URGENTE (Categoria A — Até 1 hora)';
+    dd1380State.mech = [];
+    dd1380State.body = [];
+    dd1380State.proc = [];
+    dd1380State.meds = [];
+    document.querySelectorAll('[data-dd-multi]').forEach(b => b.classList.remove('selected'));
+    document.querySelectorAll('[data-dd-single="evacPrio"]').forEach((b, i) => {
+      b.classList.remove('selected', 'selected-red');
+      if (i === 0) b.classList.add('selected-red');
+    });
+    clearSignaturePad();
+    document.getElementById('dd1380OutputWrap').style.display = 'none';
+    saveDD1380ToLocalStorage();
+    showToast('Novo Cartão DD Form 1380 iniciado');
+    return;
+  }
+
+  // 9. Botão Flutuante Voltar ao Topo
+  if (event.target.closest('#btnBackToTop')) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+});
+
+// Salvamento automático em tempo real ao digitar ou alterar qualquer campo
+document.addEventListener('input', (event) => {
+  const id = event.target.id;
+  if (!id) return;
+  if (DD1380_FIELD_IDS.includes(id)) {
+    saveDD1380ToLocalStorage();
+  } else {
+    saveToolsStateToLocalStorage();
+  }
+});
+
+document.addEventListener('change', (event) => {
+  const id = event.target.id;
+  if (!id) return;
+  if (DD1380_FIELD_IDS.includes(id)) {
+    saveDD1380ToLocalStorage();
+  } else {
+    saveToolsStateToLocalStorage();
+  }
+});
+
+// ============================================================================
+// INICIALIZAÇÃO
+// ============================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  // Registrar Service Worker Offline e monitorar rede
+  registerInlineServiceWorker();
+  updateNetworkBadge();
+  window.addEventListener('online', updateNetworkBadge);
+  window.addEventListener('offline', updateNetworkBadge);
+
+  // Importação de arquivo JSON para o DD Form 1380
+  const jsonInput = document.getElementById('dd1380JsonFileInput');
+  if (jsonInput) {
+    jsonInput.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          applyDD1380DataObject(data);
+          saveDD1380ToLocalStorage();
+          showToast('Rascunho JSON carregado com sucesso no DD Form 1380!');
+        } catch (_) {
+          showToast('Erro ao ler arquivo JSON. Verifique o formato.');
+        }
+        jsonInput.value = '';
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  // Listeners de inputs numéricos e seletores
+  ['tfcBurnTbsa', 'tfcBurnWeight'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener('input', updateTfcBurnCalculator); el.addEventListener('change', updateTfcBurnCalculator); }
+  });
+
+  const tqMinEl = document.getElementById('tfcTqMinutes');
+  if (tqMinEl) { tqMinEl.addEventListener('input', updateTfcTqDecision); tqMinEl.addEventListener('change', updateTfcTqDecision); }
+
+  ['pharmaWeightInput', 'pharmaScenarioSelect'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener('input', updatePharmaCalculator); el.addEventListener('change', updatePharmaCalculator); }
+  });
+
+  // Inicializações iniciais e restauração do localStorage
+  document.getElementById('ddDate').value = getTodayDateStr();
+  initSignaturePad();
+  restoreDD1380FromLocalStorage();
+  restoreToolsStateFromLocalStorage();
+
+  selectCufScenario('fogo_ativo');
+  updateTfcBurnCalculator();
+  updateTfcTqDecision();
+  renderPharmaCards('all');
+  updatePharmaCalculator();
+
+  switchModuleTab(currentTab, true);
+  applyViewModeDOM(currentMode);
+});
+</script>
+</body>
+</html>
