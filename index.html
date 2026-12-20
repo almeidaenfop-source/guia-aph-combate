@@ -1322,14 +1322,21 @@ tr:last-child td { border-bottom: none; }
     <div class="offline-bar" role="region" aria-label="Status Offline e Persistência Local">
       <div class="offline-status-badge">
         <span class="status-dot" id="offlineStatusDot"></span>
-        <span id="offlineStatusText">100% Offline Ativo • Salvamento Automático (localStorage) Habilitado</span>
+        <span id="offlineStatusText">Offline após a primeira abertura • Salvamento automático neste aparelho</span>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
         <button type="button" class="action-btn sm" id="btnDownloadOfflineHtml" title="Baixar arquivo HTML completo para uso sem internet no celular ou computador">
-          Baixar Cópia 100% Offline (.html)
+          Baixar cópia para uso sem internet (.html)
         </button>
       </div>
     </div>
+
+    <!-- BUSCA INTERNA -->
+    <div class="mode-switcher-bar" role="search" aria-label="Busca no guia">
+      <label class="mode-switcher-label" for="guideSearchInput">Buscar no guia:</label>
+      <input type="search" id="guideSearchInput" placeholder="Ex.: torniquete, TXA, queimadura, MIST" autocomplete="off" style="flex:1; min-width:180px; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:rgba(255,255,255,.06); color:inherit;" />
+    </div>
+    <div id="guideSearchResults" aria-live="polite" style="margin-top:8px;"></div>
 
     <!-- SELETOR GLOBAL DE MODO -->
     <div class="mode-switcher-bar" role="region" aria-label="Seletor Global de Modo">
@@ -1560,7 +1567,7 @@ tr:last-child td { border-bottom: none; }
     <!-- MODO EDUCACIONAL CAP 2 -->
     <div class="mode-view active-mode" data-mode-content="educacional" style="display:block;">
       <div class="aph-quick-box">
-        <strong>Passos 1 e 2 (Pré-MARCH):</strong> Estabelecer <strong>perímetro de segurança</strong> conforme SOP (Standard Operating Procedures — Procedimentos Operacionais Padrão) da unidade, manter consciência situacional tática e realizar <strong>triagem de múltiplas vítimas</strong>. Desarmar imediatamente combatentes com alteração do estado mental.
+        <strong>Passos 1 e 2 (Pré-MARCH):</strong> Estabelecer <strong>perímetro de segurança</strong> conforme SOP (Standard Operating Procedures — Procedimentos Operacionais Padrão) da unidade, manter consciência situacional tática e realizar <strong>triagem de múltiplas vítimas</strong>. Realizar a triagem conforme o <strong>Supplement A — Triage in TCCC</strong> das Diretrizes CoTCCC vigentes, priorizando vítimas e segurança da cena; combatentes com alteração do estado mental devem ser avaliados e manejados conforme essa triagem e o SOP da unidade.
       </div>
 
       <!-- M -->
@@ -2475,6 +2482,13 @@ tr:last-child td { border-bottom: none; }
       </div>
     </div>
   </section>
+  <footer class="card" style="margin-top:18px;" aria-label="Autor e contato">
+    <h3>Autor / Contato</h3>
+    <p><strong>Instrutor Almeida</strong> — Marcelo Almeida de Souza, Primeiro-Sargento Fuzileiro Naval de Enfermagem, instrutor de APH, Defesa NBQR e Hazmat.</p>
+    <p>Instagram: <strong>@almeida_instrutoraph</strong> · E-mail: <strong>almeidaenfop@gmail.com</strong></p>
+    <p>Treinamento presencial teórico-prático para turmas, escolas e instituições: solicite uma proposta pelos canais acima.</p>
+    <p><em>Conteúdo educacional. Não substitui treinamento prático, protocolo institucional nem orientação dos serviços de emergência — em emergência, ligue 192. Material independente, sem endosso oficial da Marinha do Brasil. Para usar como aplicativo, abra o menu do navegador e escolha “Adicionar à tela inicial”; depois da primeira abertura, funciona offline.</em></p>
+  </footer>
 </div>
 
 <!-- BOTÃO FLUTUANTE VOLTAR AO TOPO & TOAST -->
@@ -2668,42 +2682,11 @@ const dd1380State = {
   meds: []
 };
 
-// ============================================================================
-// REGISTRO DE SERVICE WORKER OFFLINE EMBUTIDO (BLOB URL)
-// ============================================================================
+// Service worker real (sw.js) — cache para uso offline após a primeira abertura
 function registerInlineServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
-  const swCode = `
-    const CACHE_NAME = 'guia-aph-combate-militar-v2026-1';
-    self.addEventListener('install', (event) => {
-      self.skipWaiting();
-      event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => {
-          return cache.addAll([self.location.href]).catch(() => {});
-        })
-      );
-    });
-    self.addEventListener('activate', (event) => {
-      event.waitUntil(self.clients.claim());
-    });
-    self.addEventListener('fetch', (event) => {
-      if (event.request.method !== 'GET') return;
-      event.respondWith(
-        caches.match(event.request).then((cached) => {
-          return cached || fetch(event.request).then((resp) => {
-            const clone = resp.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
-            return resp;
-          }).catch(() => cached);
-        })
-      );
-    });
-  `;
-  try {
-    const blob = new Blob([swCode], { type: 'application/javascript' });
-    const swUrl = URL.createObjectURL(blob);
-    navigator.serviceWorker.register(swUrl).catch(() => {});
-  } catch (_) {}
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
 function updateNetworkBadge() {
@@ -2713,7 +2696,7 @@ function updateNetworkBadge() {
   if (navigator.onLine) {
     dot.style.background = '#38b778';
     dot.style.boxShadow = '0 0 8px #38b778';
-    txt.textContent = '100% Offline Pronto • Salvamento Automático (localStorage) Ativo';
+    txt.textContent = 'Pronto para uso offline após esta abertura • Salvamento automático neste aparelho';
   } else {
     dot.style.background = '#e3ca8b';
     dot.style.boxShadow = '0 0 8px #e3ca8b';
@@ -2987,8 +2970,17 @@ async function copyTextToClipboard(textareaEl, text) {
       copied = true;
     }
   } catch (_) { copied = false; }
-  if (!copied && textareaEl && 'select' in textareaEl) {
+  if (!copied) {
+    // Reserva: caixa temporária (também para o DD 1380, que não tem textarea)
+    const tmp = document.createElement('textarea');
+    tmp.value = text;
+    tmp.setAttribute('readonly','');
+    tmp.style.position = 'fixed'; tmp.style.opacity = '0';
+    document.body.appendChild(tmp);
+    tmp.focus(); tmp.select();
     try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
+    document.body.removeChild(tmp);
+    if (!copied && textareaEl && 'select' in textareaEl) { textareaEl.focus(); textareaEl.select(); }
   }
   return copied;
 }
@@ -3048,6 +3040,7 @@ function resumeCufTqTimer(savedStartTimestamp) {
 }
 
 function startCufTqTimer() {
+  if (cufTqStart && !confirm('Já existe um torniquete registrado e o cronômetro está correndo. Reiniciar apagará o horário anterior. Continuar?')) return;
   resumeCufTqTimer(Date.now());
   saveToolsStateToLocalStorage();
   const dt = new Date(cufTqStart);
@@ -3056,6 +3049,7 @@ function startCufTqTimer() {
 }
 
 function resetCufTqTimer() {
+  if (cufTqStart && !confirm('Zerar o cronômetro apagará o horário de aplicação do torniquete. Continuar?')) return;
   if (cufTqInterval) clearInterval(cufTqInterval);
   cufTqStart = null;
   document.getElementById('cufTqClock').textContent = '00:00:00';
@@ -3067,12 +3061,24 @@ function resetCufTqTimer() {
 // LÓGICA CAPÍTULO 2 (TFC — CUIDADOS TÁTICOS EM CAMPO)
 // ============================================================================
 function updateTfcBurnCalculator() {
-  const tbsa = parseFloat(document.getElementById('tfcBurnTbsa')?.value) || 0;
-  const weight = parseFloat(document.getElementById('tfcBurnWeight')?.value) || 80;
-  const rateTile = document.getElementById('tfcBurnRateTile');
+  const tbsaRaw = document.getElementById('tfcBurnTbsa')?.value;
+  const weightRaw = document.getElementById('tfcBurnWeight')?.value;
+  const tbsaIn = parseFloat(tbsaRaw);
+  const weight = parseFloat(weightRaw);
+  const rateTile0 = document.getElementById('tfcBurnRateTile');
+  if (!rateTile0) return;
+  if (tbsaRaw === '' || weightRaw === '' || !isFinite(tbsaIn) || !isFinite(weight) || tbsaIn < 0 || tbsaIn > 100 || weight < 30 || weight > 200) {
+    rateTile0.textContent = 'Confira os valores';
+    document.getElementById('tfcBurnCalcSub').textContent = 'Informe SCQ entre 0% e 100% e peso entre 30 e 200 kg.';
+    const ab = document.getElementById('tfcBurnAlert');
+    ab.className = 'sim-status status-penetrating';
+    ab.textContent = 'Valores fora da faixa plausível — nenhuma taxa calculada. Confira a %SCQ e o peso digitados.';
+    return;
+  }
+  const tbsa = Math.round(tbsaIn / 10) * 10; // Regra dos Dez: arredondar para a dezena mais próxima
+  const rateTile = rateTile0;
   const subTile = document.getElementById('tfcBurnCalcSub');
   const alertBox = document.getElementById('tfcBurnAlert');
-  if (!rateTile) return;
 
   if (tbsa <= 20) {
     rateTile.textContent = 'Não Indicada IV';
@@ -3095,7 +3101,13 @@ function updateTfcBurnCalculator() {
 }
 
 function updateTfcTqDecision() {
-  const mins = parseFloat(document.getElementById('tfcTqMinutes')?.value) || 0;
+  const minsRaw = document.getElementById('tfcTqMinutes')?.value;
+  const mins = parseFloat(minsRaw);
+  const box0 = document.getElementById('tfcTqDecisionBox');
+  if (minsRaw === '' || !isFinite(mins) || mins < 0 || mins > 1440) {
+    if (box0) { box0.className = 'sim-status status-penetrating'; box0.innerHTML = '<strong>INFORME O TEMPO:</strong> digite os minutos decorridos desde a aplicação do torniquete (0 a 1440). Sem esse valor, nenhuma decisão de conversão é indicada.'; }
+    return;
+  }
   const chips = document.querySelectorAll('#tfcTqCriteriaChips .chip-btn');
   const activeCrits = Array.from(chips).filter(c => c.classList.contains('selected-green')).map(c => c.getAttribute('data-tqcrit'));
   const box = document.getElementById('tfcTqDecisionBox');
@@ -3242,13 +3254,20 @@ function renderPharmaCards(category = 'all') {
 }
 
 function updatePharmaCalculator() {
-  const w = parseFloat(document.getElementById('pharmaWeightInput')?.value) || 80;
+  const wRaw = document.getElementById('pharmaWeightInput')?.value;
+  const w = parseFloat(wRaw);
   const scen = document.getElementById('pharmaScenarioSelect')?.value || 'non_combat';
   const ketIvTile = document.getElementById('pharmaKetIvTile');
   const sedIvTile = document.getElementById('pharmaSedIvTile');
   const sedImTile = document.getElementById('pharmaSedImTile');
   const banner = document.getElementById('pharmaGuidanceBanner');
   if (!ketIvTile) return;
+  if (wRaw === '' || !isFinite(w) || w < 30 || w > 200) {
+    ketIvTile.textContent = '—'; sedIvTile.textContent = '—'; sedImTile.textContent = '—';
+    banner.className = 'sim-status status-penetrating';
+    banner.innerHTML = '<strong>INFORME O PESO:</strong> digite um peso entre 30 e 200 kg. Nenhuma dose calculada sem peso válido.';
+    return;
+  }
 
   ketIvTile.textContent = `${(w * 0.2).toFixed(1)} – ${(w * 0.3).toFixed(1)} mg`;
   sedIvTile.textContent = `${Math.round(w * 1)} – ${Math.round(w * 2)} mg`;
@@ -3404,7 +3423,7 @@ function exportOfflineHtmlCopy() {
   saveToolsStateToLocalStorage();
   const htmlDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
   downloadFileBlob('Guia_APH_Combate_Militar_Offline.html', htmlDoc, 'text/html;charset=utf-8');
-  showToast('Cópia HTML 100% Offline baixada!');
+  showToast('Cópia HTML baixada para uso sem internet.');
 }
 
 // ============================================================================
@@ -3497,8 +3516,8 @@ document.addEventListener('click', async (event) => {
     const ts = document.getElementById('cufTqTimestamp')?.textContent || '-';
     const notes = document.getElementById('cufOpNotes')?.value.trim() || '-';
     const txt = ['RESUMO FASE 1 — CUIDADOS SOB FOGO (CUF)', `Ferido: ${id}`, `Torniquete: ${limb} — ${pos}`, `Registro: ${ts}`, `Observações: ${notes}`].join('\n');
-    await copyTextToClipboard(document.getElementById('cufSummaryText'), txt);
-    showToast('Resumo CUF gerado e copiado!');
+    const okCuf = await copyTextToClipboard(document.getElementById('cufSummaryText'), txt);
+    showToast(okCuf ? 'Resumo CUF gerado e copiado!' : 'Resumo CUF gerado. Não foi possível copiar automaticamente — o texto está selecionado para copiar manualmente.');
     return;
   }
   if (event.target.closest('#btnClearCufSummary')) {
@@ -3522,8 +3541,8 @@ document.addEventListener('click', async (event) => {
     const march = document.getElementById('tfcOpMarches')?.value.trim() || '-';
     const paws = document.getElementById('tfcOpPaws')?.value.trim() || '-';
     const txt = ['RESUMO FASE 2 — CUIDADOS TÁTICOS EM CAMPO (TFC)', `MARCH: ${march}`, `PAWS: ${paws}`, `Queimaduras (Regra dos Dez): ${rate}`, `Status Torniquete: ${tqDec}`].join('\n');
-    await copyTextToClipboard(document.getElementById('tfcSummaryText'), txt);
-    showToast('Resumo TFC gerado e copiado!');
+    const okTfc = await copyTextToClipboard(document.getElementById('tfcSummaryText'), txt);
+    showToast(okTfc ? 'Resumo TFC gerado e copiado!' : 'Resumo TFC gerado. Não foi possível copiar automaticamente — o texto está selecionado para copiar manualmente.');
     return;
   }
   if (event.target.closest('#btnClearTfcSummary')) {
@@ -3555,8 +3574,8 @@ document.addEventListener('click', async (event) => {
   }
   if (event.target.closest('#btnGenMistSummary')) {
     const txt = buildStructured9LineMistText();
-    await copyTextToClipboard(document.getElementById('mistText'), txt);
-    showToast('Cartão 9-Line / MIST gerado e copiado!');
+    const okMist = await copyTextToClipboard(document.getElementById('mistText'), txt);
+    showToast(okMist ? 'Cartão 9-Line / MIST gerado e copiado!' : 'Cartão 9-Line / MIST gerado. Não foi possível copiar automaticamente — o texto está selecionado para copiar manualmente.');
     return;
   }
   if (event.target.closest('#btnClearMist')) {
@@ -3586,8 +3605,8 @@ document.addEventListener('click', async (event) => {
   if (event.target.closest('#btnGenPharmaRx')) {
     const picked = Array.from(document.querySelectorAll('#pharmaQuickSelectChips .chip-btn.selected')).map(c => '• ' + c.getAttribute('data-rx'));
     const txt = ['PRESCRIÇÃO / ADMINISTRAÇÃO APH DE COMBATE 2026', ...(picked.length ? picked : ['• Nenhum fármaco selecionado'])].join('\n');
-    await copyTextToClipboard(document.getElementById('pharmaRxText'), txt);
-    showToast('Resumo farmacológico copiado!');
+    const okRx = await copyTextToClipboard(document.getElementById('pharmaRxText'), txt);
+    showToast(okRx ? 'Resumo farmacológico copiado!' : 'Resumo farmacológico gerado. Não foi possível copiar automaticamente — o texto está selecionado para copiar manualmente.');
     return;
   }
   if (event.target.closest('#btnClearPharmaRx')) {
@@ -3659,9 +3678,9 @@ document.addEventListener('click', async (event) => {
     const pre = document.getElementById('dd1380FinalText');
     wrap.style.display = 'block';
     pre.textContent = report;
-    await copyTextToClipboard(null, report);
+    const okDd = await copyTextToClipboard(null, report);
     wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    showToast('DD Form 1380 exportado em texto estruturado e copiado!');
+    showToast(okDd ? 'DD Form 1380 gerado e copiado!' : 'DD Form 1380 gerado abaixo. Não foi possível copiar automaticamente — selecione o texto para copiar manualmente.');
     return;
   }
 
@@ -3676,6 +3695,7 @@ document.addEventListener('click', async (event) => {
   }
 
   if (event.target.closest('#btnResetDD1380')) {
+    if (!confirm('Começar um novo cartão apagará os dados, marcações e assinatura do cartão atual. Continuar?')) return;
     DD1380_FIELD_IDS.forEach(id => {
       const el = document.getElementById(id);
       if (el && el.tagName !== 'SELECT') el.value = '';
@@ -3729,6 +3749,43 @@ document.addEventListener('change', (event) => {
     saveToolsStateToLocalStorage();
   }
 });
+
+// Busca interna simples: procura nos cartões/seções e leva ao capítulo
+function initGuideSearch() {
+  const input = document.getElementById('guideSearchInput');
+  const out = document.getElementById('guideSearchResults');
+  if (!input || !out) return;
+  const norm = t => (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  input.addEventListener('input', () => {
+    const q = norm(input.value.trim());
+    out.innerHTML = '';
+    if (q.length < 3) return;
+    const blocks = Array.from(document.querySelectorAll('.tab-section .card, .tab-section .sim-box'));
+    const hits = [];
+    for (const b of blocks) {
+      const txt = b.textContent.replace(/\s+/g, ' ').trim();
+      const i = norm(txt).indexOf(q);
+      if (i >= 0) hits.push({ b, txt, i });
+      if (hits.length >= 12) break;
+    }
+    if (!hits.length) { out.innerHTML = '<p style="opacity:.85;">Nenhum resultado para essa busca.</p>'; return; }
+    hits.forEach(({ b, txt, i }) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'action-btn secondary';
+      btn.style.cssText = 'display:block; width:100%; text-align:left; margin:6px 0;';
+      const title = (b.querySelector('h3,h2')?.textContent || 'Trecho do guia').trim();
+      btn.textContent = title + ' — …' + txt.slice(Math.max(0, i - 40), i + 90) + '…';
+      btn.addEventListener('click', () => {
+        const sec = b.closest('.tab-section');
+        if (sec) switchModuleTab(sec.id.replace('tab-', ''), false);
+        b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        b.style.outline = '2px solid var(--gold)';
+        setTimeout(() => { b.style.outline = ''; }, 2500);
+      });
+      out.appendChild(btn);
+    });
+  });
+}
 
 // ============================================================================
 // INICIALIZAÇÃO
@@ -3788,6 +3845,21 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPharmaCards('all');
   updatePharmaCalculator();
 
+  // Quiz: embaralhar alternativas para a resposta não ser sempre a letra B
+  ['data-cuf-check','data-tfc-check','data-tac-check'].forEach(attr => {
+    const btns = Array.from(document.querySelectorAll('['+attr+']'));
+    if (btns.length < 2) return;
+    const parent = btns[0].parentNode;
+    const shuffled = btns.slice();
+    for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
+    // Evitar que a correta continue na posição B por acaso repetido: se ficou em B, troca com a primeira
+    if (shuffled[1] && shuffled[1].getAttribute(attr) === 'b') { [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]]; }
+    shuffled.forEach((b, idx) => {
+      b.textContent = 'ABC'[idx] + ') ' + b.textContent.replace(/^[A-C]\)\s*/, '');
+      parent.appendChild(b);
+    });
+  });
+  initGuideSearch();
   switchModuleTab(currentTab, true);
   applyViewModeDOM(currentMode);
 });
