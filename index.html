@@ -158,37 +158,6 @@ header.app-header h1 {
   font-size: 0.96rem;
 }
 
-/* Barra Offline & Persistência Local */
-.offline-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: rgba(56, 183, 120, 0.08);
-  border: 1px solid rgba(56, 183, 120, 0.35);
-  border-radius: 10px;
-  padding: 9px 14px;
-  margin-top: 12px;
-  font-size: 0.82rem;
-}
-
-.offline-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #8ee8bc;
-  font-weight: 750;
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--success);
-  box-shadow: 0 0 8px var(--success);
-}
-
 /* Barra Global de Alternância de Modo */
 .mode-switcher-bar {
   display: flex;
@@ -1077,7 +1046,6 @@ tr:last-child td { border-bottom: none; }
   .btn-now,
   .sig-clear-btn,
   .mode-switch-group,
-  .offline-bar,
   .mode-switcher-bar {
     display: none !important;
   }
@@ -1317,19 +1285,6 @@ tr:last-child td { border-bottom: none; }
     <p class="header-sub">
       Manual interativo de consulta rápida e formação operacional em Atendimento Pré-Hospitalar (APH) de Combate: as 3 Fases do Atendimento Tático — CUF (Cuidados Sob Fogo), TFC (Cuidados Táticos em Campo) e TACEVAC (Evacuação Tática) —, Farmacologia Tática 2026 e Cartão Digital DD Form 1380 (Formulário do Departamento de Defesa 1380).
     </p>
-
-    <!-- BARRA DE FUNCIONAMENTO 100% OFFLINE E PERSISTÊNCIA -->
-    <div class="offline-bar" role="region" aria-label="Status Offline e Persistência Local">
-      <div class="offline-status-badge">
-        <span class="status-dot" id="offlineStatusDot"></span>
-        <span id="offlineStatusText">Salvamento automático neste aparelho</span>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" class="action-btn sm" id="btnDownloadOfflineHtml" title="Baixar arquivo HTML completo">
-          Baixar cópia (.html)
-        </button>
-      </div>
-    </div>
 
     <!-- BUSCA INTERNA -->
     <div class="mode-switcher-bar" role="search" aria-label="Busca no guia">
@@ -2697,20 +2652,6 @@ function registerInlineServiceWorker() {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
-function updateNetworkBadge() {
-  const dot = document.getElementById('offlineStatusDot');
-  const txt = document.getElementById('offlineStatusText');
-  if (!dot || !txt) return;
-  if (navigator.onLine) {
-    dot.style.background = '#38b778';
-    dot.style.boxShadow = '0 0 8px #38b778';
-    txt.textContent = 'Salvamento automático neste aparelho';
-  } else {
-    dot.style.background = '#e3ca8b';
-    dot.style.boxShadow = '0 0 8px #e3ca8b';
-    txt.textContent = 'Dados salvos neste aparelho';
-  }
-}
 
 // ============================================================================
 // PERSISTÊNCIA AUTOMÁTICA NO NAVEGADOR (localStorage)
@@ -3426,23 +3367,11 @@ function exportDD1380JsonFile() {
   showToast(`Rascunho salvo em ${filename}`);
 }
 
-function exportOfflineHtmlCopy() {
-  saveDD1380ToLocalStorage();
-  saveToolsStateToLocalStorage();
-  const htmlDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-  downloadFileBlob('Guia_APH_Combate_Militar_Offline.html', htmlDoc, 'text/html;charset=utf-8');
-  showToast('Cópia HTML baixada.');
-}
 
 // ============================================================================
 // DELEGAÇÃO GLOBAL DE EVENTOS (CLIQUES & INPUTS)
 // ============================================================================
 document.addEventListener('click', async (event) => {
-  // Download cópia 100% offline
-  if (event.target.closest('#btnDownloadOfflineHtml')) {
-    exportOfflineHtmlCopy();
-    return;
-  }
 
   // 1. Alternância de Modo (Educacional / Operacional)
   const modeBtn = event.target.closest('.mode-switch-btn');
@@ -3799,11 +3728,7 @@ function initGuideSearch() {
 // INICIALIZAÇÃO
 // ============================================================================
 document.addEventListener('DOMContentLoaded', () => {
-  // Registrar Service Worker Offline e monitorar rede
   registerInlineServiceWorker();
-  updateNetworkBadge();
-  window.addEventListener('online', updateNetworkBadge);
-  window.addEventListener('offline', updateNetworkBadge);
 
   // Importação de arquivo JSON para o DD Form 1380
   const jsonInput = document.getElementById('dd1380JsonFileInput');
