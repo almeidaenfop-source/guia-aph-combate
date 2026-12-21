@@ -1322,11 +1322,11 @@ tr:last-child td { border-bottom: none; }
     <div class="offline-bar" role="region" aria-label="Status Offline e Persistência Local">
       <div class="offline-status-badge">
         <span class="status-dot" id="offlineStatusDot"></span>
-        <span id="offlineStatusText">Offline após a primeira abertura • Salvamento automático neste aparelho</span>
+        <span id="offlineStatusText">Salvamento automático neste aparelho</span>
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button type="button" class="action-btn sm" id="btnDownloadOfflineHtml" title="Baixar arquivo HTML completo para uso sem internet no celular ou computador">
-          Baixar cópia para uso sem internet (.html)
+        <button type="button" class="action-btn sm" id="btnDownloadOfflineHtml" title="Baixar arquivo HTML completo">
+          Baixar cópia (.html)
         </button>
       </div>
     </div>
@@ -2495,7 +2495,7 @@ tr:last-child td { border-bottom: none; }
     <p><strong>Instrutor Almeida</strong> — Marcelo Almeida de Souza, Primeiro-Sargento Fuzileiro Naval de Enfermagem, instrutor de APH, Defesa NBQR e Hazmat.</p>
     <p>Instagram: <strong>@almeida_instrutoraph</strong> · E-mail: <strong>almeidaenfop@gmail.com</strong></p>
     <p>Treinamento presencial teórico-prático para turmas, escolas e instituições: solicite uma proposta pelos canais acima.</p>
-    <p><em>Conteúdo educacional. Não substitui treinamento prático, protocolo institucional nem orientação dos serviços de emergência — em emergência, ligue 192. Material independente, sem endosso oficial da Marinha do Brasil. Para usar como aplicativo, abra o menu do navegador e escolha “Adicionar à tela inicial”; depois da primeira abertura, funciona offline.</em></p>
+    <p><em>Conteúdo educacional. Não substitui treinamento prático, protocolo institucional nem orientação dos serviços de emergência — em emergência, ligue 192. Material independente, sem endosso oficial da Marinha do Brasil. Para usar como aplicativo, abra o menu do navegador e escolha “Adicionar à tela inicial”.</em></p>
   </footer>
 </div>
 
@@ -2704,11 +2704,11 @@ function updateNetworkBadge() {
   if (navigator.onLine) {
     dot.style.background = '#38b778';
     dot.style.boxShadow = '0 0 8px #38b778';
-    txt.textContent = 'Pronto para uso offline após esta abertura • Salvamento automático neste aparelho';
+    txt.textContent = 'Salvamento automático neste aparelho';
   } else {
     dot.style.background = '#e3ca8b';
     dot.style.boxShadow = '0 0 8px #e3ca8b';
-    txt.textContent = 'Operando Sem Internet (Modo Offline) • Dados Salvos Localmente';
+    txt.textContent = 'Dados salvos neste aparelho';
   }
 }
 
@@ -3431,7 +3431,7 @@ function exportOfflineHtmlCopy() {
   saveToolsStateToLocalStorage();
   const htmlDoc = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
   downloadFileBlob('Guia_APH_Combate_Militar_Offline.html', htmlDoc, 'text/html;charset=utf-8');
-  showToast('Cópia HTML baixada para uso sem internet.');
+  showToast('Cópia HTML baixada.');
 }
 
 // ============================================================================
